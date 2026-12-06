@@ -1,4 +1,4 @@
-import { Mail, Phone } from 'lucide-react'
+import { Mail, Phone } from '@matita/icons/react'
 import { resume } from '../data/resume'
 import SectionHeader from './SectionHeader'
 import './Contact.css'

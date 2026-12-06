@@ -1,5 +1,21 @@
 @import './variables.css';
 
+@font-face {
+  font-family: 'Papernotes';
+  src: url('../assets/fonts/Papernotes.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Papernotes';
+  src: url('../assets/fonts/Papernotes-Bold.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
+
 *,
 *::before,
 *::after {
@@ -256,4 +272,15 @@ button {
     transform: none;
     rotate: none;
   }
+}
+
+/* Keep the sketch lettering for display text; use clear type for reading. */
+body p,
+body .section p,
+body [role="dialog"] p {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.75;
+  letter-spacing: normal;
 }

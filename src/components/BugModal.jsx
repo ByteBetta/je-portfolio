@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react'
-import { X, Paperclip, AlertTriangle } from 'lucide-react'
+import { X, Paperclip, TriangleAlert } from '@matita/icons/react'
 import './BugModal.css'
 
 const severityClass = {
@@ -44,7 +44,7 @@ export default function BugModal({ bug, onClose }) {
         <header className="bug-modal__header">
           <div className="bug-modal__header-left">
             <span className="bug-modal__tool">{bug.tool}</span>
-            <span className="bug-modal__id">DEF-1042</span>
+            <span className="bug-modal__id">{bug.displayId || bug.id}</span>
           </div>
           <button
             ref={closeBtnRef}
@@ -64,7 +64,7 @@ export default function BugModal({ bug, onClose }) {
 
           <div className="bug-modal__badges">
             <span className={`bug-modal__badge ${severityClass[bug.severity]}`}>
-              <AlertTriangle size={12} aria-hidden="true" />
+              <TriangleAlert size={12} aria-hidden="true" />
               {bug.severity}
             </span>
             <span className="bug-modal__badge">{bug.priority}</span>

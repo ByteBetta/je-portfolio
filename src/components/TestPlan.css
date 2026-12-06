@@ -6,11 +6,6 @@
   overflow: hidden;
 }
 
-.tp-doc:hover {
-  transform: none;
-  box-shadow: var(--shadow-lg);
-}
-
 .tp-doc__header {
   padding: 1.5rem;
   background: var(--color-accent-soft);
@@ -34,12 +29,6 @@
   line-height: 1.25;
   margin-bottom: 0;
   flex: 1;
-}
-
-.tp-doc__download {
-  flex-shrink: 0;
-  padding: 0.55rem 0.85rem;
-  font-size: 0.68rem;
 }
 
 .tp-doc__meta {
@@ -273,11 +262,6 @@
   padding: 1rem;
 }
 
-.tp-risk:hover {
-  transform: none;
-  box-shadow: var(--shadow-sm);
-}
-
 .tp-risk__label {
   font-family: var(--font-mono);
   font-size: 0.6rem;
@@ -316,11 +300,6 @@
     align-items: stretch;
   }
 
-  .tp-doc__download {
-    width: 100%;
-    justify-content: center;
-  }
-
   .tp-split,
   .tp-risks {
     grid-template-columns: 1fr;
@@ -330,5 +309,115 @@
 @media (max-width: 480px) {
   .tp-doc__meta {
     grid-template-columns: 1fr;
+  }
+}
+
+/* Simple sticky-paper treatment with readable Papernotes typography. */
+.test-plan {
+  --font-display: var(--font-body);
+  --font-mono: var(--font-body);
+  font-family: var(--font-body);
+}
+.test-plan .section-header__square { display: none; }
+.test-plan .tp-doc {
+  position: relative;
+  overflow: visible;
+  background: transparent;
+  border: 1px solid #c7b97e;
+  box-shadow: 3px 6px 0 #2b2a2814;
+  margin-top: 1rem;
+}
+.test-plan .tp-doc::before {
+  content: '';
+  position: absolute;
+  top: -.7rem;
+  left: calc(50% - 3rem);
+  width: 6rem;
+  height: 1.4rem;
+  background: #e4d9b4bb;
+  border: 1px solid #c9bc9455;
+  transform: rotate(-3deg);
+  pointer-events: none;
+}
+.test-plan .tp-doc__header { background: #f5e9ad; border-bottom: 1px dashed #c7b97e; padding: 1.8rem 1.5rem 1.5rem; }
+.test-plan .tp-doc__title { font-size: clamp(1.4rem, 3vw, 1.8rem); text-transform: none; line-height: 1.35; }
+.test-plan .tp-doc__meta dt { font-size: .8rem; color: var(--color-text-muted); }
+.test-plan .tp-doc__meta dd { font-size: 1rem; line-height: 1.6; font-weight: 400; }
+.test-plan .tp-block h4 { background: none; border: none; padding: 0 0 .2rem; border-bottom: 2px solid #c5b3f1; border-radius: 0; color: var(--color-text); font-size: 1.15rem; text-transform: none; letter-spacing: normal; }
+.test-plan .tp-block li { font-size: 1rem; line-height: 1.7; }
+.test-plan .tp-block--in, .test-plan .tp-block--out, .test-plan .tp-block--exit { border: 1px solid #c9c0a7; box-shadow: 2px 3px 0 #2b2a2810; padding: 1.2rem; }
+.test-plan .tp-block--in { background: #eaf0d6; }
+.test-plan .tp-block--out { background: #fffdf1; }
+.test-plan .tp-block--exit { background: #eeebff; }
+.test-plan .tp-strategy li { background: transparent; border: 1px solid #d3c99f; }
+.test-plan .tp-tags { flex-direction: row; }
+.test-plan .tp-tags li { font-size: .95rem; border: 1px solid #c9c0a7; background: #fffdf3; }
+.test-plan .tp-table { font-size: 1rem; background: #fffdf3; }
+.test-plan .tp-table th { font-size: .9rem; letter-spacing: normal; }
+.test-plan .tp-table th, .test-plan .tp-table td { border-width: 1px; }
+.test-plan .tp-table thead { background: #f1e7bd; }
+.test-plan .tp-priority { font-size: .8rem; border-width: 1px; }
+.test-plan .tp-risk { background: #eeebff; border: 1px solid #bcb0de; box-shadow: 2px 3px 0 #2b2a2810; }
+.test-plan .tp-risk p.tp-risk__label { font-size: .85rem; font-weight: 700; color: var(--color-accent-hover); }
+@media (max-width: 600px) {
+  .test-plan .tp-doc__header, .test-plan .tp-doc__body { padding: 1.1rem; }
+  .test-plan .tp-table { min-width: 35rem; }
+}
+
+/* Keep each drawn checkbox in its own column, aligned to the first text line. */
+.test-plan .tp-strategy li {
+  display: grid;
+  grid-template-columns: 1.5rem minmax(0, 1fr);
+  align-items: start;
+  gap: .75rem;
+  padding: .65rem .85rem;
+}
+.test-plan .tp-strategy li::before {
+  position: static;
+  width: 1.5rem;
+  height: 1.5rem;
+  margin-top: .1rem;
+}
+
+/* Quiet paper interactions: small movements, with no background changes. */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .test-plan .tp-block--in,
+  .test-plan .tp-block--out,
+  .test-plan .tp-block--exit,
+  .test-plan .tp-risk,
+  .test-plan .tp-tags li {
+    transition: transform 180ms var(--ease-out);
+  }
+  .test-plan .tp-block--in:hover,
+  .test-plan .tp-block--out:hover,
+  .test-plan .tp-block--exit:hover,
+  .test-plan .tp-risk:hover,
+  .test-plan .tp-tags li:hover {
+    transform: translateY(-2px);
+  }
+  .test-plan .tp-strategy li::before {
+    transition: transform 180ms var(--ease-out);
+    transform-origin: center;
+  }
+  .test-plan .tp-strategy li:hover::before {
+    transform: rotate(-7deg) scale(1.06);
+  }
+  .test-plan .tp-block h4 {
+    position: relative;
+  }
+  .test-plan .tp-block h4::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -2px;
+    height: 2px;
+    background: var(--color-accent);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 180ms var(--ease-out);
+  }
+  .test-plan .tp-block:hover > h4::after {
+    transform: scaleX(1);
   }
 }

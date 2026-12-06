@@ -1,12 +1,6 @@
 /* Doodle sketch layer — loaded after component CSS so it wins ties.
    Strokes only: no fills, no shadows, fewer boxes. */
 
-@font-face {
-  font-family: 'Stay With Me';
-  src: url('../assets/fonts/StayWithMe.otf') format('opentype');
-  font-display: swap;
-}
-
 :root {
   --shadow: none;
   --shadow-sm: none;

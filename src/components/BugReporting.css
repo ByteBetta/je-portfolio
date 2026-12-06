@@ -298,3 +298,9 @@
     display: none;
   }
 }
+
+/* Drag feedback only; retain the original board and ticket styling. */
+.bug-card[draggable='true'] { cursor: grab; }
+.bug-card[draggable='true']:active { cursor: grabbing; }
+.bug-card.is-dragging { opacity: .5; }
+.bug-board__column.is-drag-over { outline: 2px dashed var(--color-accent); outline-offset: -6px; }

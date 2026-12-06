@@ -1,4 +1,4 @@
-import { Clock } from 'lucide-react'
+import { Clock } from '@matita/icons/react'
 import './InProgressNotice.css'
 
 export default function InProgressNotice({ message, compact = false }) {

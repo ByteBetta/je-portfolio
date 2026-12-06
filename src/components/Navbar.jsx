@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react'
-import { Menu, X, ArrowRight } from 'lucide-react'
+import { Menu, X, ArrowRight } from '@matita/icons/react'
 import { resume } from '../data/resume'
 import './Navbar.css'
 

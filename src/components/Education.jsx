@@ -1,4 +1,4 @@
-import { Award, GraduationCap } from 'lucide-react'
+import { Star, Book } from '@matita/icons/react'
 import { resume } from '../data/resume'
 import SectionHeader from './SectionHeader'
 import './Education.css'
@@ -17,7 +17,7 @@ export default function Education() {
 
         <article className="education__card card-surface">
           <div className="education__icon" aria-hidden="true">
-            <GraduationCap size={22} />
+            <Book size={22} />
           </div>
           <div className="education__body">
             <h3 className="education__degree">{education.degree}</h3>
@@ -26,7 +26,7 @@ export default function Education() {
 
             <div className="education__awards">
               <h4>
-                <Award size={14} aria-hidden="true" />
+                <Star size={14} aria-hidden="true" />
                 Awards
               </h4>
               <ul>

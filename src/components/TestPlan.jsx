@@ -1,4 +1,3 @@
-import { Download } from 'lucide-react'
 import { resume } from '../data/resume'
 import SectionHeader from './SectionHeader'
 import './TestPlan.css'
@@ -21,14 +20,10 @@ export default function TestPlan() {
           subtitle="How I structure coverage before a release goes live"
         />
 
-        <article className="tp-doc card-surface">
+        <article className="tp-doc">
           <header className="tp-doc__header">
             <div className="tp-doc__header-top">
               <h3 className="tp-doc__title">{plan.title}</h3>
-              <a href="#" className="btn btn-ghost tp-doc__download">
-                <Download size={16} aria-hidden="true" />
-                Download test plan
-              </a>
             </div>
             <dl className="tp-doc__meta">
               <div>
@@ -148,7 +143,7 @@ export default function TestPlan() {
               <h4>Risks & Mitigation</h4>
               <div className="tp-risks">
                 {plan.risks.map((item) => (
-                  <div key={item.risk} className="tp-risk card-surface">
+                  <div key={item.risk} className="tp-risk">
                     <p className="tp-risk__label">Risk</p>
                     <p className="tp-risk__text">{item.risk}</p>
                     <p className="tp-risk__label">Mitigation</p>
