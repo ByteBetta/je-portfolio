@@ -1,10 +1,9 @@
-/* Doodle sketch layer — loaded after component CSS so it wins ties.
-   Strokes only: no fills, no shadows, fewer boxes. */
+/* Doodle sketch layer — loaded after component CSS so it wins ties. */
 
 :root {
-  --shadow: none;
-  --shadow-sm: none;
-  --shadow-lg: none;
+  --shadow: 3px 4px 0 var(--color-border);
+  --shadow-sm: 2px 2px 0 var(--color-border);
+  --shadow-lg: 6px 8px 0 var(--color-border);
 
   /* SVG strokes (data URIs can't read CSS vars, so ink/accent colors are inlined) */
   --doodle-wavy: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='10'%3E%3Cpath d='M0 5 Q10 0 20 5 T40 5' fill='none' stroke='%232b2a28' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
@@ -18,76 +17,62 @@
   --doodle-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 18'%3E%3Cpath d='M2 11 C 8 4, 14 15, 23 8 M17 4 L23 8 L18 14' fill='none' stroke='%234f46e5' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
 }
 
-/* ── Cards: transparent, outline only ── */
+/* ════════ Sketchbook skin ════════
+   One look for the whole page:
+   · content groups → paper cards taped to the page
+   · small items    → sticky notes / stickers
+   · labels         → hand-circled, headings → marker swoosh
+   · motion         → things settle onto the page as you scroll */
 
-.card-surface,
-.card-surface:hover {
-  background: transparent;
-  box-shadow: none;
+:root {
+  --paper: #fffdf8;
+  --sticky-yellow: #fff0a3;
+  --sticky-pink: #ffd9e2;
+  --sticky-mint: #d0f3df;
+  --sticky-blue: #d8e6ff;
+  --sticky-lilac: #e6e0ff;
+  --tape: rgba(226, 212, 160, 0.8);
+  --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --card-shadow: 3px 4px 0 var(--color-border);
+  --card-shadow-lift: 6px 9px 0 var(--color-border);
+  --soft-shadow: 2px 4px 0 rgba(43, 42, 40, 0.16);
+  --doodle-divider: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 16' preserveAspectRatio='none'%3E%3Cg fill='none' stroke='%232b2a28' stroke-linecap='round'%3E%3Cpath d='M4 9 C 160 3, 320 13, 480 8 S 780 4, 940 9 S 1110 12, 1196 6' stroke-width='2' vector-effect='non-scaling-stroke'/%3E%3Cpath d='M620 12 C 760 9, 900 13, 1040 10' stroke-width='1.2' stroke='%23a8a29e' vector-effect='non-scaling-stroke'/%3E%3C/g%3E%3C/svg%3E");
 }
 
-/* Small cards drop the box; a scribbled line separates them instead */
-.skills__card,
-.domains__card,
-.deliverables__tile,
-.workflow__card,
-.contact__card,
-.education__card,
-.tp-risk {
-  border: none;
-  background: var(--doodle-wavy-light) left bottom / 40px 10px repeat-x;
-  padding-bottom: 1.5rem;
+/* ── Page rhythm: one paper colour, hand-drawn dividers between sections ── */
+
+.section {
+  position: relative;
+  border-top: none;
 }
 
-/* Domain cards already get a wavy line under their header */
-.domains__card {
-  background: none;
+.section::before {
+  content: '';
+  position: absolute;
+  top: -8px;
+  left: 50%;
+  width: min(var(--max-width), calc(100% - 2 * var(--page-padding-x)));
+  height: 16px;
+  translate: -50% 0;
+  background: var(--doodle-divider) center / 100% 100% no-repeat;
+  pointer-events: none;
 }
 
-.deliverables__tile::before {
-  display: none;
+/* ── Section headings ── */
+
+.section-header__eyebrow {
+  font-size: 0.9rem;
+  letter-spacing: 0.08em;
 }
-
-.deliverables__tile--6,
-.deliverables__tile--6 h4,
-.deliverables__tile--6 p,
-.deliverables__tile--6 .deliverables__num {
-  color: var(--color-text);
-}
-
-/* ── Labels: hand-circled instead of filled ── */
-
-.qa-block-label,
-.tp-block h4,
-.bug-board__view,
-.skills__category,
-.in-progress__badge {
-  background: var(--doodle-circle) center / 100% 100% no-repeat;
-  color: var(--color-text);
-  border: none;
-  box-shadow: none;
-  padding: 0.6rem 1.5rem;
-}
-
-.domains__header {
-  background: var(--doodle-wavy) left bottom / 40px 10px repeat-x;
-  color: var(--color-text);
-  border: none;
-  padding-bottom: 0.9rem;
-}
-
-.workflow__num {
-  background: transparent;
-  color: var(--color-accent);
-  border-radius: 50% 45% 55% 40%;
-}
-
-/* ── Headings: marker swoosh underline ── */
 
 .section-header__title {
   rotate: none;
   padding: 0 0 0.35em;
   background: var(--doodle-swoosh) left bottom / 100% 0.35em no-repeat;
+}
+
+.section-subtitle {
+  font-size: 1.1rem;
 }
 
 .section-header__square,
@@ -100,49 +85,120 @@
   background: var(--doodle-arrow) center / contain no-repeat;
 }
 
-.hero__highlight {
-  background: var(--doodle-swoosh-accent) left bottom / 100% 0.2em no-repeat;
-  color: var(--color-accent);
+/* ── Paper cards ── */
+
+:is(.card-surface, .qa-workflow--comic li, .qa-approach .qa-artifact, .qa-domain, .auto-panel__case, .test-plan .tp-risk) {
+  position: relative;
+  background-color: var(--paper);
+  border: 2px solid var(--color-border);
+  box-shadow: var(--card-shadow);
+  transition: transform 0.4s var(--spring), box-shadow 0.4s var(--spring), rotate 0.4s var(--spring);
+}
+
+/* Big containers stay put; small cards lift and straighten on hover */
+:is(.bug-board, .auto-panel, .tp-doc, .in-progress, .coming-soon):hover {
+  transform: none;
+  box-shadow: var(--card-shadow);
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  :is(.qa-workflow--comic li, .qa-approach .qa-artifact, .qa-domain, .auto-panel__case, .skills__card, .education__card, .test-plan .tp-risk):hover {
+    transform: translate(-2px, -4px);
+    box-shadow: var(--card-shadow-lift);
+    rotate: 0deg;
+  }
+}
+
+/* Slightly askew, like they were stuck down by hand */
+:is(.qa-workflow--comic li, .qa-artifact, .auto-panel__case, .skills__card):nth-child(odd) { rotate: -0.7deg; }
+:is(.qa-workflow--comic li, .qa-artifact, .auto-panel__case, .skills__card):nth-child(even) { rotate: 0.6deg; }
+
+/* Masking tape */
+:is(.qa-workflow--comic li, .skills__card, .education__card, .in-progress, .postcard)::before {
+  content: '';
+  position: absolute;
+  z-index: 2;
+  top: -13px;
+  left: 50%;
+  width: 92px;
+  height: 26px;
+  translate: -50% 0;
+  rotate: -4deg;
+  background: var(--tape);
+  clip-path: polygon(0 12%, 5% 0, 30% 6%, 60% 0, 95% 5%, 100% 0, 97% 50%, 100% 100%, 70% 94%, 40% 100%, 6% 95%, 0 100%, 3% 50%);
+  pointer-events: none;
+  transition: rotate 0.4s var(--spring);
+}
+
+:is(.qa-workflow--comic li, .skills__card):nth-child(3n + 2)::before { rotate: 3deg; left: 35%; background: rgba(190, 182, 255, 0.7); }
+:is(.qa-workflow--comic li, .skills__card):nth-child(3n)::before { rotate: -2deg; left: 62%; background: rgba(255, 186, 202, 0.72); }
+:is(.qa-workflow--comic li, .skills__card, .education__card, .postcard):hover::before { rotate: 0deg; }
+
+/* ── Sticky notes & stickers (small items) ── */
+
+:is(.skills__tag, .auto-panel__stack li, .test-plan .tp-tags li, .education__awards li) {
+  background: var(--sticky, var(--sticky-yellow));
+  color: var(--color-text);
   border: none;
-  padding: 0 0.1em 0.2em 0;
-  width: fit-content;
+  box-shadow: var(--soft-shadow);
+  padding: 0.35rem 0.8rem;
+  font-size: 0.95rem;
+  letter-spacing: normal;
+  text-transform: none;
+  rotate: -1.5deg;
+  transition: rotate 0.3s var(--spring), scale 0.3s var(--spring), box-shadow 0.3s;
+}
+
+:is(.skills__tag, .auto-panel__stack li, .test-plan .tp-tags li, .education__awards li):nth-child(3n + 2) { rotate: 1.2deg; }
+:is(.skills__tag, .auto-panel__stack li, .test-plan .tp-tags li, .education__awards li):nth-child(3n) { rotate: -0.4deg; }
+
+@media (hover: hover) {
+  :is(.skills__tag, .auto-panel__stack li, .test-plan .tp-tags li, .education__awards li):hover {
+    rotate: 0deg;
+    scale: 1.08;
+    box-shadow: 3px 7px 0 rgba(43, 42, 40, 0.2);
+  }
+}
+
+.skills__card:nth-child(1) { --sticky: var(--sticky-yellow); }
+.skills__card:nth-child(2) { --sticky: var(--sticky-blue); }
+.skills__card:nth-child(3) { --sticky: var(--sticky-pink); }
+.skills__card:nth-child(4) { --sticky: var(--sticky-mint); }
+.skills__card:nth-child(5) { --sticky: var(--sticky-lilac); }
+.auto-panel__stack { --sticky: var(--sticky-blue); }
+.test-plan .tp-tags { --sticky: var(--sticky-mint); }
+
+/* ── Labels: hand-circled ── */
+
+.qa-block-label,
+.bug-board__view,
+.skills__category,
+.in-progress__badge {
+  background: var(--doodle-circle) center / 100% 100% no-repeat;
+  color: var(--color-text);
+  border: none;
+  box-shadow: none;
+  padding: 0.6rem 1.5rem;
+  font-size: 0.9rem;
 }
 
 /* ── Bullets: drawn checks and crosses ── */
 
 .tp-block li::before,
-.domains__card li::before,
 .auto-panel__case li::before {
   content: '';
-  top: 0.25em;
+  top: 0.3em;
   width: 0.9em;
   height: 0.9em;
   background: var(--doodle-check) center / contain no-repeat;
 }
 
-.tp-block--out li::before {
-  background-image: var(--doodle-cross);
-}
+.tp-block--out li::before { background-image: var(--doodle-cross); }
 
 .tp-block li,
-.domains__card li,
-.auto-panel__case li {
-  padding-left: 1.4em;
-}
+.auto-panel__case li { padding-left: 1.5em; }
 
-.domains__card li {
-  border-bottom: none;
-}
-
-/* Test plan: outlines only, no pastel fills */
-.tp-doc__header,
-.tp-block--in,
-.tp-block--out,
-.tp-block--exit {
-  background: transparent;
-}
-
-/* Stay With Me has a tiny x-height (0.35em); scale body text to a normal one */
+/* Papernotes has a small x-height; scale reading text to a normal one */
 p,
 li,
 dd,
@@ -155,6 +211,47 @@ td {
   font-size-adjust: none;
 }
 
+/* ── QA approach: comic scenes, index cards, coverage drawers ── */
+
+.qa-workflow--comic { gap: 1.75rem 1.25rem; }
+.qa-workflow--comic li { border-width: 2px; padding: 1.75rem 1.5rem 1.5rem; }
+.qa-workflow--comic li:nth-child(2n) { background-color: var(--paper); }
+.qa-step h4 { font-size: 1.3rem; }
+.qa-step p,
+.qa-evidence p { font-size: 1rem; }
+.qa-step__sound { box-shadow: var(--soft-shadow); transition: rotate 0.4s var(--spring), scale 0.4s var(--spring); }
+.qa-workflow--comic li:hover .qa-step__sound { rotate: 3deg; scale: 1.08; }
+.qa-stamp { animation: stamp-wobble 4s ease-in-out infinite; }
+
+/* Index cards: red header rule + faint blue lines */
+.qa-approach .qa-artifact {
+  background: repeating-linear-gradient(to bottom, transparent 0 calc(1.8rem - 1px), rgba(110, 150, 215, 0.2) calc(1.8rem - 1px) 1.8rem) left bottom / 100% calc(100% - 5rem) no-repeat, var(--paper);
+}
+.qa-artifact:nth-child(2),
+.qa-artifact:nth-child(6) { background-color: var(--paper); }
+.qa-artifact__top { border-bottom: 2px solid rgba(226, 110, 110, 0.5); padding-bottom: 0.9rem; border-radius: 0; }
+.qa-artifact__icon { background: var(--sticky-lilac); border: 2px solid var(--color-border); color: var(--color-text); transition: rotate 0.4s var(--spring); }
+.qa-artifact:hover .qa-artifact__icon { rotate: 12deg; }
+.qa-artifact__label { font-size: 0.85rem; }
+
+.qa-domains { border-top: none; background: var(--doodle-wavy-light) left top / 40px 10px repeat-x; }
+.qa-domain__icon { background: var(--sticky-blue); border: 2px solid var(--color-border); color: var(--color-text); }
+.qa-domain__hint { font-size: 0.9rem; }
+.qa-domain__toggle { border: 2px solid var(--color-border); color: var(--color-text); border-radius: 50% 45% 55% 40%; transition: rotate 0.4s var(--spring), background-color 0.2s; }
+.qa-domain[open] .qa-domain__toggle { rotate: 180deg; background: var(--color-highlight); }
+.qa-domain[open] { border-color: var(--color-border); }
+.qa-domain[open] ul { animation: unfold 0.45s var(--ease-out); }
+.qa-domain ul { border-top-color: var(--color-text-dim); }
+.qa-domain li { color: var(--color-text); }
+
+/* ── Test plan ── */
+
+.test-plan .tp-doc { box-shadow: var(--card-shadow); }
+.test-plan .tp-block--in { background: var(--sticky-mint); }
+.test-plan .tp-block--exit,
+.test-plan .tp-risk { background: var(--sticky-lilac); }
+.test-plan .tp-risk { border: 2px solid var(--color-border); box-shadow: var(--soft-shadow); }
+
 /* Test strategy: hand-drawn checkbox checklist */
 .tp-strategy li {
   display: block;
@@ -165,6 +262,8 @@ td {
   color: var(--color-text);
 }
 
+.test-plan .tp-strategy li { border: none; border-bottom: 1px dashed #d3c99f; border-radius: 0; }
+
 .tp-strategy li::before {
   content: '';
   position: absolute;
@@ -174,6 +273,229 @@ td {
   height: 2.1em;
   background: var(--doodle-checkbox) center / contain no-repeat;
 }
+
+/* ── Bug board ── */
+
+.bug-board__toolbar { background: var(--paper); border-bottom: 2px dashed var(--color-border); }
+.bug-board__hint { font-size: 0.85rem; }
+.bug-board__column { background: transparent; }
+.bug-card { background: var(--paper); transition: transform 0.35s var(--spring), box-shadow 0.35s var(--spring), rotate 0.35s var(--spring); }
+.bug-card:nth-child(odd) { rotate: -0.8deg; }
+.bug-card:hover { rotate: 0deg; }
+.bug-card__title { font-size: 1.05rem; }
+
+/* ── Automation ── */
+
+.auto-panel { padding: 1.75rem; }
+.auto-panel__summary { font-size: 1.05rem; color: var(--color-text); }
+.auto-panel__toolbar { border-bottom: 2px dashed var(--color-border); border-radius: 0; padding-bottom: 1.1rem; margin-bottom: 1.5rem; }
+.auto-panel__label { font-size: 0.85rem; color: var(--color-text-muted); }
+.auto-panel__grid { gap: 1.25rem; }
+.auto-panel__case { padding: 1.25rem; min-height: 0; }
+.auto-panel__case-head { border-bottom: 2px solid rgba(226, 110, 110, 0.5); border-radius: 0; }
+.auto-panel__case h3 { font-size: 1.15rem; font-weight: 400; text-transform: none; letter-spacing: normal; }
+.auto-panel__tool { font-size: 0.85rem; }
+.auto-panel__case ul { gap: 0.4rem; }
+.auto-panel__case li { font-size: 1rem; color: var(--color-text); line-height: 1.55; }
+
+/* ── In progress: a sticky note ── */
+
+.in-progress.card-surface {
+  background: var(--sticky-yellow);
+  border: none;
+  box-shadow: var(--soft-shadow);
+  rotate: -0.6deg;
+  max-width: 46rem;
+  padding: 1.5rem 1.6rem 1.35rem;
+  margin: 1.5rem 0 2rem;
+}
+
+.automation .in-progress.card-surface { margin-top: 2.5rem; rotate: 0.5deg; }
+.in-progress__badge { margin-bottom: 0.5rem; }
+.in-progress__text { font-size: 1.05rem; color: var(--color-text); }
+.in-progress__icon { color: var(--color-text); }
+
+/* Empty slot waiting for content: dashed frame with pencil hatching */
+.coming-soon.card-surface {
+  border: 2.5px dashed var(--color-border);
+  background: repeating-linear-gradient(-45deg, transparent 0 14px, rgba(43, 42, 40, 0.05) 14px 16px), var(--color-bg);
+  box-shadow: none;
+  padding: 3rem 1.5rem;
+}
+
+.coming-soon__title { font-size: 1.6rem; }
+.coming-soon__text { font-size: 1.05rem; }
+
+/* ── Skills ── */
+
+.skills__grid { gap: 2rem 1.5rem; }
+.skills__card { padding: 1.75rem 1.5rem 1.5rem; }
+.skills__tags { gap: 0.6rem; }
+
+/* ── Education ── */
+
+.education__card { padding: 2rem 1.75rem 1.75rem; max-width: 40rem; rotate: -0.5deg; }
+.education__icon { background: var(--sticky-lilac); color: var(--color-text); rotate: -6deg; }
+.education__degree { font-size: 1.15rem; }
+.education__school { font-size: 1.05rem; }
+.education__period { font-size: 0.95rem; }
+.education__awards h4 { font-size: 0.85rem; }
+.education__awards ul { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+.education__awards li { margin: 0; }
+
+/* ── Buttons: press down like a rubber stamp ── */
+
+:is(.btn, .header__cta, .bug-board__download):active {
+  transform: translate(2px, 3px);
+  box-shadow: none;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  :is(.btn, .header__cta):hover { animation: wiggle 0.45s ease-in-out; }
+}
+
+/* ── Header: frosted paper, scribbled edge, scroll progress line ── */
+
+.header {
+  background: color-mix(in srgb, var(--color-bg) 88%, transparent);
+  backdrop-filter: blur(8px);
+  border-bottom: none;
+}
+
+.header::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -5px;
+  height: 10px;
+  background: var(--doodle-wavy) left center / 40px 10px repeat-x;
+  pointer-events: none;
+}
+
+.header__logo { rotate: -5deg; transition: rotate 0.4s var(--spring); }
+.header__brand:hover .header__logo { rotate: 6deg; }
+
+.header__links a:not(.header__cta) {
+  padding-bottom: 0.3rem;
+  background: var(--doodle-swoosh-accent) left bottom / 0% 0.35rem no-repeat;
+  transition: background-size 0.35s var(--ease-out), color 0.2s;
+}
+
+.header__links a:not(.header__cta):hover,
+.header__links a:not(.header__cta):focus-visible,
+.header__links a.is-active {
+  color: var(--color-text);
+  background-size: 100% 0.35rem;
+}
+
+/* ── Hero ── */
+
+.hero__highlight {
+  background: var(--doodle-swoosh-accent) left bottom / 100% 0.2em no-repeat;
+  color: var(--color-accent);
+  border: none;
+  padding: 0 0.1em 0.2em 0;
+  width: fit-content;
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 2.5rem;
+}
+
+.hero__actions .btn { font-size: 0.95rem; padding: 0.85rem 1.4rem; }
+
+.hero__scroll {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--color-text);
+}
+
+.hero__scroll svg { width: 22px; height: 30px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero__headline-line,
+  .hero__highlight,
+  .hero__actions {
+    animation: line-rise 0.8s var(--ease-out) both;
+  }
+
+  .hero__headline-line:nth-child(2) { animation-delay: 0.12s; }
+  .hero__highlight { animation: line-rise 0.8s 0.24s var(--ease-out) both, swoosh-draw 0.7s 0.8s ease-out both; }
+  .hero__actions { animation-delay: 0.45s; }
+  .hero__scroll svg { animation: bob 1.8s ease-in-out infinite; }
+}
+
+/* ── Scroll reveal: cards settle onto the page as they enter (native CSS) ── */
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    :is(.section-header, .qa-concept__intro, .qa-evidence__heading, .qa-workflow--comic li, .qa-artifact, .qa-domain, .tp-doc, .bug-board, .auto-panel, .auto-panel__case, .in-progress, .coming-soon, .skills__card, .education__card, .postcard) {
+      animation: sketch-in linear both;
+      animation-timeline: view();
+      animation-range: entry 40px entry 320px;
+    }
+
+    :is(.qa-workflow--comic li, .qa-artifact, .qa-domain, .auto-panel__case, .skills__card):nth-child(3n + 2) { animation-range: entry 90px entry 380px; }
+    :is(.qa-workflow--comic li, .qa-artifact, .qa-domain, .auto-panel__case, .skills__card):nth-child(3n) { animation-range: entry 140px entry 440px; }
+
+    .section-header__title {
+      animation: swoosh-draw linear both;
+      animation-timeline: view();
+      animation-range: entry 100% cover 40%;
+    }
+
+    .header::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -2px;
+      width: 100%;
+      height: 4px;
+      border-radius: 4px;
+      background: var(--color-accent);
+      transform-origin: left;
+      animation: grow-x linear both;
+      animation-timeline: scroll(root);
+    }
+  }
+}
+
+/* ── Click doodles (see ClickDoodles in components/doodle.jsx) ── */
+
+.click-doodle {
+  position: fixed;
+  z-index: 1000;
+  width: 56px;
+  height: 56px;
+  translate: -50% -50%;
+  pointer-events: none;
+  animation: click-fade 0.7s ease-out forwards;
+}
+
+.click-doodle path {
+  fill: none;
+  stroke: var(--color-accent);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: doodle-draw 0.35s ease-out forwards;
+}
+
+@keyframes sketch-in { from { opacity: 0; translate: 0 48px; } }
+@keyframes swoosh-draw { from { background-size: 0% 0.35em; } }
+@keyframes grow-x { from { transform: scaleX(0); } }
+@keyframes line-rise { from { opacity: 0; translate: 0 0.35em; rotate: -2deg; } }
+@keyframes unfold { from { opacity: 0; translate: 0 -8px; } }
+@keyframes wiggle { 25% { rotate: -2.5deg; } 60% { rotate: 2deg; } }
+@keyframes bob { 50% { translate: 0 6px; } }
+@keyframes stamp-wobble { 50% { rotate: -14deg; scale: 1.05; } }
+@keyframes click-fade { 60% { opacity: 1; } to { opacity: 0; scale: 1.25; } }
 
 /* ── Animated SVG doodles (see components/doodle.jsx) ── */
 
@@ -268,4 +590,21 @@ td {
   .doodle-draw { stroke-dashoffset: 0; }
   .doodle-note { opacity: 1; transform: rotate(-6deg); }
   .doodle-pop, .doodle-mark { animation: none; opacity: 1; background-size: 100% 55%; }
+}
+
+/* Readability floor for small labels (they were 10–13px) */
+:is(.bug-board__download, .bug-board__hint, .bug-board__label, .bug-board__count, .bug-card__thumb-label, .bug-card__tool, .bug-reporting__disclaimer, .bug-modal__section h3, .bug-modal__compare-col h3, .bug-modal__notes h3, .test-plan .tp-doc__meta dt, .test-plan .tp-table th, .test-plan .tp-priority, .test-plan .tp-risk p.tp-risk__label, .test-plan__disclaimer) {
+  font-size: 0.8rem;
+}
+
+.test-plan .tp-doc__meta dd { font-size: 1.05rem; }
+
+.footer {
+  border-top: none;
+  padding-top: 1.5rem;
+  background: var(--doodle-wavy) left top / 40px 10px repeat-x, var(--color-bg);
+}
+
+@media (max-width: 600px) {
+  .hero__scroll { display: none; }
 }

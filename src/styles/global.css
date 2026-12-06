@@ -275,9 +275,8 @@ button {
 }
 
 /* Keep the sketch lettering for display text; use clear type for reading. */
-body p,
-body .section p,
-body [role="dialog"] p {
+/* Low specificity so component sizes still apply */
+:where(p) {
   font-family: var(--font-body);
   font-size: 1rem;
   font-weight: 400;

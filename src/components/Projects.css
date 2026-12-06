@@ -1,6 +1,3 @@
-.projects {
-  background: var(--color-bg-alt);
-}
 
 .projects__grid {
   display: grid;

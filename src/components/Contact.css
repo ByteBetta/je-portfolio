@@ -1,56 +1,149 @@
-.contact__layout {
+/* Postcard: handwritten note on the left, "address" side with stamp on the right */
+
+.postcard {
+  position: relative;
   display: grid;
-  grid-template-columns: 1fr 1.2fr;
-  gap: 2rem;
-  align-items: start;
+  grid-template-columns: 1.1fr 1fr;
+  max-width: 62rem;
+  background: var(--paper);
+  border: 2px solid var(--color-border);
+  box-shadow: var(--card-shadow);
+  rotate: -0.6deg;
+  transition: rotate 0.4s var(--spring);
 }
 
-.contact__grid {
-  display: flex;
-  flex-direction: column;
-  gap: 0.85rem;
+.postcard:hover {
+  rotate: 0deg;
 }
 
-.contact__card {
-  padding: 1.25rem;
-  color: inherit;
-  display: block;
+.postcard__message {
+  padding: 2.5rem 2.25rem;
+  border-right: 2px dashed var(--color-text-dim);
+  border-radius: 0;
 }
 
-.contact__card:hover,
-.contact__card:focus-visible {
-  color: inherit;
+.postcard__message p {
+  font-size: 1.1rem;
+  color: var(--color-text);
 }
 
-.contact__card svg {
+.postcard__message .postcard__greeting {
+  font-size: 2rem;
+  color: var(--color-accent);
+  rotate: -2deg;
   margin-bottom: 0.75rem;
 }
 
-.contact__label {
-  display: block;
-  font-size: 0.65rem;
-  font-weight: 600;
+.postcard__message .postcard__sign {
+  margin-top: 1.25rem;
+  font-size: 1.5rem;
+  rotate: -3deg;
+  width: fit-content;
+}
+
+.postcard__address {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 0.25rem;
+  padding: 7.5rem 2.25rem 2.25rem;
+}
+
+/* Perforated stamp */
+.postcard__stamp {
+  position: absolute;
+  top: 1.5rem;
+  right: 1.75rem;
+  width: 4.5rem;
+  height: 5.25rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: var(--sticky-pink);
+  outline: 3px dotted var(--paper);
+  outline-offset: -4px;
+  border: 2px solid var(--color-border);
+  border-radius: 2px;
+  rotate: 5deg;
+  font-size: 1.6rem;
+  line-height: 1;
+  transition: rotate 0.4s var(--spring);
+}
+
+.postcard:hover .postcard__stamp {
+  rotate: -3deg;
+}
+
+.postcard__stamp small {
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+}
+
+.postcard__postmark {
+  position: absolute;
+  top: 2.25rem;
+  right: 5.5rem;
+  width: 5.25rem;
+  height: 5.25rem;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  border: 2px solid var(--color-accent);
+  border-radius: 50%;
+  color: var(--color-accent);
+  font-size: 0.75rem;
+  line-height: 1.2;
   text-transform: uppercase;
-  letter-spacing: 0.06em;
-  margin-bottom: 0.25rem;
+  rotate: -14deg;
+  opacity: 0.75;
 }
 
-.contact__value {
-  font-size: 0.85rem;
+/* "Address lines": each contact sits on a ruled line */
+.postcard__line {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.85rem 0;
+  border-bottom: 2px solid var(--color-text-dim);
+  border-radius: 0;
+  font-size: 1.1rem;
   word-break: break-word;
+  transition: color 0.2s, translate 0.3s var(--spring);
 }
 
-.contact__card--static {
-  cursor: default;
+.postcard__line:hover,
+.postcard__line:focus-visible {
+  color: var(--color-accent);
+  translate: 4px 0;
 }
 
-.contact__card--static:hover {
-  transform: none;
-  box-shadow: var(--shadow);
+.postcard__label {
+  display: block;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-text-muted);
+}
+
+.postcard__cta {
+  align-self: flex-start;
+  margin-top: 1.5rem;
 }
 
 @media (max-width: 768px) {
-  .contact__layout {
+  .postcard {
     grid-template-columns: 1fr;
+  }
+
+  .postcard__message {
+    border-right: none;
+    border-bottom: 2px dashed var(--color-text-dim);
+    padding: 2rem 1.5rem;
+  }
+
+  .postcard__address {
+    padding: 7rem 1.5rem 1.75rem;
   }
 }

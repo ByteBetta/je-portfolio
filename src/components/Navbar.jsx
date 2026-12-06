@@ -7,6 +7,17 @@ const navLinks = resume.navLinks.filter((link) => link.id !== 'contact')
 
 export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false)
+  const [active, setActive] = useState('')
+
+  // Underline the nav link for whichever section is crossing the middle of the screen
+  useEffect(() => {
+    const io = new IntersectionObserver(
+      (entries) => entries.forEach((e) => e.isIntersecting && setActive(e.target.id)),
+      { rootMargin: '-45% 0px -50% 0px' },
+    )
+    document.querySelectorAll('main section[id]').forEach((s) => io.observe(s))
+    return () => io.disconnect()
+  }, [])
 
   useEffect(() => {
     document.body.style.overflow = menuOpen ? 'hidden' : ''
@@ -34,7 +45,12 @@ export default function Navbar() {
           >
             {navLinks.map((link) => (
               <li key={link.id}>
-                <a href={`#${link.id}`} onClick={handleNavClick}>
+                <a
+                  href={`#${link.id}`}
+                  onClick={handleNavClick}
+                  className={active === link.id ? 'is-active' : undefined}
+                  aria-current={active === link.id ? 'location' : undefined}
+                >
                   {link.label}
                 </a>
               </li>

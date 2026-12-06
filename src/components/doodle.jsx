@@ -71,3 +71,27 @@ export function useInView() {
 
   return [ref, `doodle-wait${seen ? ' is-seen' : ''}`]
 }
+
+// A tiny burst of pen strokes wherever the visitor clicks
+const BURST = 'M28 14 L28 4 M38 18 L45 11 M42 28 L52 28 M18 18 L11 11 M14 28 L4 28 M38 38 L44 45 M18 38 L12 45'
+
+export function ClickDoodles() {
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const onDown = (e) => {
+      const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg')
+      svg.setAttribute('viewBox', '0 0 56 56')
+      svg.setAttribute('class', 'click-doodle')
+      svg.setAttribute('aria-hidden', 'true')
+      svg.style.left = `${e.clientX}px`
+      svg.style.top = `${e.clientY}px`
+      svg.style.rotate = `${Math.random() * 40 - 20}deg`
+      svg.innerHTML = `<path pathLength="1" d="${BURST}"/>`
+      svg.addEventListener('animationend', (ev) => ev.target === svg && svg.remove())
+      document.body.append(svg)
+    }
+    document.addEventListener('pointerdown', onDown)
+    return () => document.removeEventListener('pointerdown', onDown)
+  }, [])
+  return null
+}

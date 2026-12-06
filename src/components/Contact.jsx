@@ -8,26 +8,50 @@ export default function Contact() {
 
   return (
     <section id="contact" className="section contact">
-      <div className="section-inner contact__layout">
+      <div className="section-inner">
         <SectionHeader
           label="10 — Contact"
           title="Let's Talk"
           subtitle="Open to QA roles, freelance testing, and collaboration"
         />
 
-        <div className="contact__grid">
-          <a href={`mailto:${contact.email}`} className="contact__card card-surface">
-            <Mail size={20} aria-hidden="true" />
-            <span className="contact__label">Email</span>
-            <span className="contact__value">{contact.email}</span>
-          </a>
+        <article className="postcard">
+          <div className="postcard__message">
+            <p className="postcard__greeting">Hi there!</p>
+            <p>
+              Got a release coming up, or a product that needs a careful second pair of eyes? I&apos;d love to
+              hear about it — drop me a line and let&apos;s make your next launch a calm one.
+            </p>
+            <p className="postcard__sign">— {resume.name.split(' ')[0]}</p>
+          </div>
 
-          <a href={`tel:${contact.phone}`} className="contact__card card-surface">
-            <Phone size={20} aria-hidden="true" />
-            <span className="contact__label">Phone</span>
-            <span className="contact__value">{contact.phone}</span>
-          </a>
-        </div>
+          <div className="postcard__address">
+            <span className="postcard__stamp" aria-hidden="true">
+              <span>QA</span>
+              <small>PH</small>
+            </span>
+            <span className="postcard__postmark" aria-hidden="true">Remote · Worldwide</span>
+
+            <a href={`mailto:${contact.email}`} className="postcard__line">
+              <Mail size={20} aria-hidden="true" />
+              <span>
+                <span className="postcard__label">Email</span>
+                {contact.email}
+              </span>
+            </a>
+            <a href={`tel:${contact.phone}`} className="postcard__line">
+              <Phone size={20} aria-hidden="true" />
+              <span>
+                <span className="postcard__label">Phone</span>
+                {contact.phone}
+              </span>
+            </a>
+
+            <a href={`mailto:${contact.email}`} className="btn btn-primary postcard__cta">
+              Send me an email
+            </a>
+          </div>
+        </article>
       </div>
     </section>
   )

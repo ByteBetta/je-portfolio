@@ -1,4 +1,4 @@
-.qa-approach { background: var(--color-bg-alt); }
+
 .qa-concept__intro { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 2rem; }
 .qa-margin-note { color: var(--color-accent); font-size: 1rem; display: inline-block; transform: rotate(-2deg); }
 .qa-concept__intro h3 { font-size: clamp(1.4rem, 3vw, 2rem); font-weight: 400; margin-top: .3rem; max-width: 34rem; }
