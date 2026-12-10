@@ -34,7 +34,7 @@
   left: calc(var(--margin-w) - 8px);
   width: 18px;
   height: 18px;
-  background: var(--color-accent);
+  background: var(--sticky, var(--color-accent));
   border: 2px solid var(--color-border);
   border-radius: 50% 45% 55% 40%;
   rotate: -12deg;
@@ -99,24 +99,37 @@
   color: var(--color-text-muted);
 }
 
-.xp__roles {
-  display: grid;
-  gap: 0.2rem;
-  padding-bottom: 0.9rem;
-  margin-bottom: 1rem;
-  border-bottom: 1.5px dashed var(--color-text-dim);
-  border-radius: 0;
-}
-
-.xp__roles li {
+.xp__role {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
   gap: 0 1rem;
+  padding-bottom: 0.9rem;
+  margin-bottom: 1rem;
+  border-bottom: 1.5px dashed var(--color-text-dim);
 }
 
-.xp__roles strong { font-weight: 700; font-size: 1.05rem; }
-.xp__roles time { font-size: 0.9rem; color: var(--color-text-muted); }
+.xp__role strong { font-weight: 700; font-size: 1.05rem; }
+.xp__role time { font-size: 0.9rem; color: var(--color-text-muted); }
+
+/* Rehire / first-stint label in the margin */
+.xp__stint {
+  margin-top: 0.35rem;
+  padding: 0.1rem 0.6rem;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  background: var(--sticky);
+  border: 2px dashed var(--color-border);
+  rotate: -2deg;
+}
+
+/* Earlier stints: a smaller, faded card that points back up to the rehire */
+.xp__item--past .xp__card { padding: 1.25rem 1.5rem 1.1rem; max-width: 40rem; opacity: 0.85; }
+.xp__item--past .xp__company { font-size: clamp(1.25rem, 2.4vw, 1.5rem); }
+.xp__item--past .xp__role { border-bottom: none; padding-bottom: 0; margin-bottom: 0.5rem; }
+.xp__item--past::before { background: var(--paper); }
+.xp__past-note { font-size: 0.95rem; color: var(--color-text-muted); }
 
 .xp__points {
   display: grid;
@@ -146,9 +159,6 @@
   gap: 0.55rem;
 }
 
-.xp__item:nth-child(1) .xp__tags { --sticky: var(--sticky-blue); }
-.xp__item:nth-child(2) .xp__tags { --sticky: var(--sticky-yellow); }
-.xp__item:nth-child(3) .xp__tags { --sticky: var(--sticky-pink); }
 .xp__tags--awards { --sticky: var(--sticky-lilac); }
 
 /* Education stop */

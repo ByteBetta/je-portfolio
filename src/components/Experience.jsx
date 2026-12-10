@@ -5,6 +5,9 @@ import './Experience.css'
 
 const { experience, education } = resume
 
+// Same company, same sticky colour, so a rehire visibly links back to its first stint
+const tone = { Chromatix: 'pink', 'Flexify.IO': 'blue', 'Intelligent Firmware Ltd': 'yellow' }
+
 // Notebook page: dates in the margin, red margin rule as the timeline, one taped card per stop
 export default function Experience() {
   const [ref, wait] = useInView()
@@ -16,34 +19,41 @@ export default function Experience() {
 
         <ol className="xp">
           {experience.map((job) => (
-            <li key={job.company} className="xp__item">
+            <li
+              key={`${job.company} ${job.period}`}
+              className={`xp__item${job.points ? '' : ' xp__item--past'}`}
+              style={{ '--sticky': `var(--sticky-${tone[job.company]})` }}
+            >
               <div className="xp__margin">
                 <span className="xp__years">{job.years}</span>
                 {job.current && <span className="xp__now">current</span>}
+                {job.stint && <span className="xp__stint">{job.stint}</span>}
               </div>
 
               <article className="xp__card card-surface">
                 <header className="xp__head">
                   <h3 className="xp__company">{job.company}</h3>
-                  <span className="xp__context">{job.context} · Remote</span>
+                  <span className="xp__context">{job.context} · {job.workplace || 'Remote'}</span>
                 </header>
 
-                <ul className="xp__roles">
-                  {job.roles.map((r) => (
-                    <li key={r.period}>
-                      <strong>{r.title}</strong>
-                      <time>{r.period}</time>
-                    </li>
-                  ))}
-                </ul>
+                <p className="xp__role">
+                  <strong>{job.title}</strong>
+                  <time>{job.period}</time>
+                </p>
 
-                <ul className="xp__points">
-                  {job.points.map((p) => <li key={p}>{p}</li>)}
-                </ul>
+                {job.note && <p className="xp__past-note">↺ {job.note}</p>}
 
-                <ul className="xp__tags" aria-label={`${job.company} tools`}>
-                  {job.tags.map((t) => <li key={t}>{t}</li>)}
-                </ul>
+                {job.points && (
+                  <ul className="xp__points">
+                    {job.points.map((p) => <li key={p}>{p}</li>)}
+                  </ul>
+                )}
+
+                {job.tags && (
+                  <ul className="xp__tags" aria-label={`${job.company} tools`}>
+                    {job.tags.map((t) => <li key={t}>{t}</li>)}
+                  </ul>
+                )}
               </article>
             </li>
           ))}

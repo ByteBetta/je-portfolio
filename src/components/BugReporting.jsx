@@ -52,9 +52,9 @@ export default function BugReporting() {
             <span className="bug-board__view">Board</span>
             <div className="bug-board__toolbar-actions">
               <span className="bug-board__hint">Drag to change status · Click to open report</span>
-              <a href="#" className="btn btn-ghost bug-board__download">
+              <a href={`${import.meta.env.BASE_URL}downloads/sample-bug-list.xlsx`} download className="btn btn-ghost bug-board__download">
                 <Download size={16} aria-hidden="true" />
-                Download bug list
+                Download bug list (.xlsx)
               </a>
             </div>
           </div>
