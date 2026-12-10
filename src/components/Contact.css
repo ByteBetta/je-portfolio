@@ -149,3 +149,17 @@ a.postcard__line:focus-visible {
     padding: 7rem 1.5rem 1.75rem;
   }
 }
+
+/* LinkedIn mark: the icon set has no brand logos, so a drawn "in" badge */
+.postcard__in {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 20px;
+  height: 20px;
+  border: 2px solid currentColor;
+  border-radius: 4px 6px 4px 5px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1;
+}

@@ -46,6 +46,13 @@ export default function Contact() {
                 {contact.phone}
               </span>
             </a>
+            <a href={contact.linkedin} className="postcard__line" target="_blank" rel="noreferrer">
+              <span className="postcard__in" aria-hidden="true">in</span>
+              <span>
+                <span className="postcard__label">LinkedIn</span>
+                Connect with me
+              </span>
+            </a>
 
             <p className="postcard__line">
               <MapPin size={20} aria-hidden="true" />
