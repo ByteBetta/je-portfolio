@@ -3,7 +3,8 @@ export const resume = {
   title: 'QA Analyst',
   tagline: 'Manual & automation testing for SaaS, web, API, and cloud platforms',
   location: 'Puerto Princesa, Palawan, PH',
-  resumeUrl: 'https://drive.google.com/file/d/1VK8x9Iu6tI6HM5djdXddV_09Xjivvw_Y/view',
+  // Phone-free copy served from public/downloads (relative, so it follows the site's base path)
+  resumeUrl: 'downloads/Jerrald_Enriquez_CV.pdf',
 
   hero: {
     eyebrow: 'QA ANALYST • 3+ YEARS • MANUAL & AUTOMATION',
