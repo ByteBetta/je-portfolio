@@ -10,7 +10,7 @@ export default function Contact() {
     <section id="contact" className="section contact">
       <div className="section-inner">
         <SectionHeader
-          label="10 · Contact"
+          label="09 · Contact"
           title="Let's Talk"
           subtitle="Open to QA roles, freelance testing, and collaboration"
         />

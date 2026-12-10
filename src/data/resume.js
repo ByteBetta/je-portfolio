@@ -9,7 +9,7 @@ export const resume = {
     eyebrow: 'QA ANALYST • 3+ YEARS • MANUAL & AUTOMATION',
     headline: ['QUALITY', 'STARTS BEFORE'],
     highlight: 'YOU SHIP.',
-    siteUrl: 'jerraldenriquez.dev',
+    availability: 'OPEN TO QA ROLES & FREELANCE',
     footerMeta: 'PALAWAN, PH • REMOTE',
   },
 
@@ -513,7 +513,7 @@ export const resume = {
       },
     ],
     note:
-      'Automation repos and sample scripts are currently in progress and will be linked in Projects once uploaded to GitHub.',
+      'Automation repos and sample scripts are in progress and will be linked here once they’re on GitHub.',
   },
 
   projectsMeta: {
@@ -539,7 +539,6 @@ export const resume = {
     { id: 'bug-reporting', label: 'Bugs' },
     { id: 'automation', label: 'Automation' },
     { id: 'skills', label: 'Skills' },
-    { id: 'projects', label: 'Projects' },
     { id: 'contact', label: 'Contact' },
   ],
 }

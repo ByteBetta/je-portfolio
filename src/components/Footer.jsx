@@ -7,7 +7,7 @@ export default function Footer() {
   return (
     <footer className="footer">
       <div className="footer__inner">
-        <span className="footer__url">{resume.hero.siteUrl}</span>
+        <a className="footer__url" href={`mailto:${resume.contact.email}`}>{resume.contact.email}</a>
         <span className="footer__copy">
           &copy; {year} {resume.name.toUpperCase()}
         </span>

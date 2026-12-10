@@ -8,7 +8,6 @@ import TestPlan from './components/TestPlan'
 import BugReporting from './components/BugReporting'
 import Automation from './components/Automation'
 import Skills from './components/Skills'
-import Projects from './components/Projects'
 import Contact from './components/Contact'
 import Footer from './components/Footer'
 import { BoilFilter, ClickDoodles, StickOnScroll } from './components/doodle'
@@ -30,7 +29,7 @@ export default function App() {
         <BugReporting />
         <Automation />
         <Skills />
-        <Projects />
+        {/* Projects is hidden until there is a real project to show; re-add <Projects /> here and in navLinks */}
         <Contact />
       </main>
       <Footer />

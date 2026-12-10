@@ -72,8 +72,9 @@
   background: none;
 }
 
-/* Hand-drawn underline: real strokes that sketch in once the heading enters view */
-.section-header__line {
+/* Hand-drawn underline (SketchLine): real pen strokes, drawn in by line-sketch.
+   Drawn by default; each place hides it only while it waits to animate. */
+.sketch-line {
   position: absolute;
   left: 0;
   bottom: 0;
@@ -81,21 +82,23 @@
   height: 0.4em;
   overflow: visible;
   fill: none;
-  stroke: var(--color-text);
+  stroke: currentColor;
   stroke-width: 3;
   stroke-linecap: round;
 }
-.section-header__line path { vector-effect: non-scaling-stroke; stroke-dasharray: 1; }
-.section-header__line path + path { stroke-width: 2.5; }
-[data-stick='head'] .section-header__line path { stroke-dashoffset: 1; }
-[data-stick='head'][data-stuck] .section-header__line path {
+.sketch-line path { vector-effect: non-scaling-stroke; stroke-dasharray: 1; }
+.sketch-line path + path { stroke-width: 2.5; }
+[data-stick='head'] .sketch-line path { stroke-dashoffset: 1; }
+[data-stick='head'][data-stuck] .sketch-line path {
   animation: line-sketch 0.6s 0.75s cubic-bezier(0.55, 0.05, 0.35, 1) forwards;
 }
-[data-stick='head'][data-stuck] .section-header__line path + path {
+[data-stick='head'][data-stuck] .sketch-line path + path {
   animation-duration: 0.4s;
   animation-delay: 1.3s;
 }
 @keyframes line-sketch { to { stroke-dashoffset: 0; } }
+.hero__highlight .sketch-line { height: 0.2em; stroke-width: 5; }
+.hero__highlight .sketch-line path + path { stroke-width: 4; }
 
 .section-subtitle {
   font-size: 1.1rem;
@@ -405,7 +408,8 @@ td {
 /* ── Hero ── */
 
 .hero__highlight {
-  background: var(--doodle-swoosh-accent) left bottom / 100% 0.2em no-repeat;
+  position: relative;
+  background: none;
   color: var(--color-accent);
   border: none;
   padding: 0 0.1em 0.2em 0;
@@ -438,7 +442,12 @@ td {
   }
 
   .hero__headline-line:nth-child(2) { animation-delay: 0.12s; }
-  .hero__highlight { animation: line-rise 0.8s 0.24s var(--ease-out) both, swoosh-draw 0.7s 0.8s ease-out both; }
+  .hero__highlight { animation-delay: 0.24s; }
+  .hero__highlight .sketch-line path {
+    stroke-dashoffset: 1;
+    animation: line-sketch 0.65s 0.95s cubic-bezier(0.55, 0.05, 0.35, 1) forwards;
+  }
+  .hero__highlight .sketch-line path + path { animation-duration: 0.45s; animation-delay: 1.55s; }
   .hero__actions { animation-delay: 0.45s; }
   .hero__scroll svg { animation: bob 1.8s ease-in-out infinite; }
 }
@@ -559,7 +568,6 @@ td {
   animation: doodle-draw 0.35s ease-out forwards;
 }
 
-@keyframes swoosh-draw { from { background-size: 0% 0.35em; } }
 @keyframes grow-x { from { transform: scaleX(0); } }
 @keyframes line-rise { from { opacity: 0; translate: 0 0.35em; rotate: -2deg; } }
 @keyframes unfold { from { opacity: 0; translate: 0 -8px; } }
