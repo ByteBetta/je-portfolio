@@ -111,8 +111,9 @@ export const resume = {
     {
       lead: 'Your feedback was some of the most thoughtful we received.',
       body: [
-        'Wanted to personally thank you for the time and care you put into testing Klipz. Your feedback was some of the most thoughtful we received.',
-        'Aalap has decided to give our top three testers, including you, a free 3-month subscription to Klipz to show our appreciation. He also mentioned that if you have some spare time, we’d love it if you took another look through the features to see whether the issues you flagged have been addressed.',
+        // Excerpt of Aliz's note, her wording kept as written
+        'Wanted to personally thank you for the time and care you put into testing Klipz.',
+        'Aalap has decided to give our top three testers, including you, a free 3-month subscription to Klipz to show our appreciation.',
       ],
       name: 'Aliz',
       role: 'QA Project Manager',

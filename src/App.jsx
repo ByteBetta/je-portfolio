@@ -11,13 +11,14 @@ import Skills from './components/Skills'
 import Projects from './components/Projects'
 import Contact from './components/Contact'
 import Footer from './components/Footer'
-import { BoilFilter, ClickDoodles } from './components/doodle'
+import { BoilFilter, ClickDoodles, StickOnScroll } from './components/doodle'
 
 export default function App() {
   return (
     <>
       <BoilFilter />
       <ClickDoodles />
+      <StickOnScroll />
       <Navbar />
       <Hero />
       <main>

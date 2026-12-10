@@ -417,25 +417,53 @@ td {
   .hero__scroll svg { animation: bob 1.8s ease-in-out infinite; }
 }
 
-/* ── Scroll reveal: cards settle onto the page as they enter (native CSS) ── */
+/* ── Entrances: things get stuck onto the page as they scroll in ──
+   StickOnScroll (components/doodle.jsx) tags elements with data-stick="card|drop|sticker|head"
+   and adds data-stuck once each one enters the viewport. Only runs without reduced motion. */
 
-@supports (animation-timeline: view()) {
+[data-stick]:not([data-stuck]) { opacity: 0; }
+
+/* Cards: held above the page, pressed down with a little squash, then the tape slaps on */
+[data-stick='card'][data-stuck] {
+  animation: stick-down 0.75s calc(var(--i, 0) * 110ms) cubic-bezier(0.2, 0.9, 0.3, 1) backwards;
+}
+
+[data-stick='card']:nth-child(even) { --tilt: 5deg; }
+
+[data-stick='card'][data-stuck]::before,
+[data-stick='drop'][data-stuck]::before,
+.kind__letter[data-stuck]::after {
+  animation: tape-slap 0.4s calc(var(--i, 0) * 110ms + 0.5s) var(--spring) backwards;
+}
+
+.kind__letter[data-stuck]::after { animation-delay: 0.62s; }
+
+/* Big documents slide onto the desk and settle */
+[data-stick='drop'][data-stuck] {
+  animation: drop-in 0.85s cubic-bezier(0.2, 0.8, 0.3, 1) backwards;
+}
+
+/* Sticky tags slap on one after another, after their card lands */
+[data-stick='sticker'][data-stuck] {
+  animation: slap 0.45s calc(0.55s + var(--i, 0) * 45ms) var(--spring) backwards;
+}
+
+/* Headings: written left to right, then underlined with the marker */
+[data-stick='head'][data-stuck] {
+  animation: head-in 0.4s ease-out backwards;
+}
+
+[data-stick='head'][data-stuck] .section-header__title {
+  animation: write-on 0.7s 0.1s ease-out backwards, swoosh-draw 0.5s 0.7s ease-out backwards;
+}
+
+[data-stick='head'][data-stuck] .section-header__square {
+  animation: arrow-in 0.45s ease-out backwards;
+}
+
+@supports (animation-timeline: scroll()) {
   @media (prefers-reduced-motion: no-preference) {
-    :is(.section-header, .qa-concept__intro, .qa-evidence__heading, .qa-workflow--comic li, .qa-artifact, .qa-domain, .tp-doc, .bug-board, .auto-panel, .auto-panel__case, .in-progress, .coming-soon, .skills__card, .xp__card, .postcard) {
-      animation: sketch-in linear both;
-      animation-timeline: view();
-      animation-range: entry 40px entry 320px;
-    }
-
-    :is(.qa-workflow--comic li, .qa-artifact, .qa-domain, .auto-panel__case, .skills__card):nth-child(3n + 2) { animation-range: entry 90px entry 380px; }
-    :is(.qa-workflow--comic li, .qa-artifact, .qa-domain, .auto-panel__case, .skills__card):nth-child(3n) { animation-range: entry 140px entry 440px; }
-
-    .section-header__title {
-      animation: swoosh-draw linear both;
-      animation-timeline: view();
-      animation-range: entry 100% cover 40%;
-    }
-
+    /* Pencil line under the header tracks how far down the page you are */
     .header::after {
       content: '';
       position: absolute;
@@ -451,6 +479,37 @@ td {
     }
   }
 }
+
+@keyframes stick-down {
+  0% { opacity: 0; transform: translateY(-36px) rotate(var(--tilt, -6deg)) scale(1.08); box-shadow: 14px 22px 0 rgba(43, 42, 40, 0.1); }
+  30% { opacity: 1; }
+  62% { transform: translateY(3px) rotate(0.6deg) scale(0.985); }
+  80% { transform: translateY(-1px) rotate(-0.2deg) scale(1.005); }
+  100% { transform: none; }
+}
+
+@keyframes drop-in {
+  0% { opacity: 0; transform: translateY(70px) rotate(-2.5deg); }
+  40% { opacity: 1; }
+  75% { transform: translateY(-4px) rotate(0.4deg); }
+  100% { transform: none; }
+}
+
+@keyframes slap {
+  0% { opacity: 0; transform: scale(1.7) rotate(-12deg); }
+  55% { opacity: 1; transform: scale(0.92) rotate(2deg); }
+  100% { transform: none; }
+}
+
+@keyframes tape-slap {
+  0% { opacity: 0; scale: 1.8; }
+  60% { opacity: 1; scale: 0.9; }
+  100% { scale: 1; }
+}
+
+@keyframes head-in { from { opacity: 0; transform: translateY(12px); } }
+@keyframes write-on { from { clip-path: inset(-20% 100% -20% 0); } to { clip-path: inset(-20% 0 -20% 0); } }
+@keyframes arrow-in { from { opacity: 0; transform: translateX(-16px); } }
 
 /* ── Click doodles (see ClickDoodles in components/doodle.jsx) ── */
 
@@ -474,7 +533,6 @@ td {
   animation: doodle-draw 0.35s ease-out forwards;
 }
 
-@keyframes sketch-in { from { opacity: 0; translate: 0 48px; } }
 @keyframes swoosh-draw { from { background-size: 0% 0.35em; } }
 @keyframes grow-x { from { transform: scaleX(0); } }
 @keyframes line-rise { from { opacity: 0; translate: 0 0.35em; rotate: -2deg; } }

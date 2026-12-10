@@ -95,3 +95,40 @@ export function ClickDoodles() {
   }, [])
   return null
 }
+
+// Which elements get which entrance (styles in doodle.css, "Entrances")
+const STICK = {
+  card: '.qa-workflow--comic > li, .qa-artifact, .qa-domain, .auto-panel__case, .skills__card, .xp__card, .postcard, .in-progress, .kind__letter, .tp-risk',
+  drop: '.tp-doc, .bug-board, .auto-panel, .coming-soon',
+  sticker: '.skills__tag, .xp__tags li, .auto-panel__stack li, .tp-tags li',
+  head: '.section-header, .qa-concept__intro, .qa-evidence__heading',
+}
+
+// Marks elements once as they scroll into view so they "stick" onto the page.
+// Uses data attributes, not classes, so React re-renders never wipe the state.
+export function StickOnScroll() {
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const io = new IntersectionObserver(
+      (entries) =>
+        entries.forEach((e) => {
+          if (!e.isIntersecting) return
+          e.target.dataset.stuck = ''
+          io.unobserve(e.target)
+        }),
+      { rootMargin: '0px 0px -12% 0px' },
+    )
+    Object.entries(STICK).forEach(([kind, selector]) => {
+      document.querySelectorAll(selector).forEach((el) => {
+        const siblings = [...el.parentElement.children].filter((c) => c.matches(selector))
+        const i = siblings.indexOf(el)
+        // Cards stagger across a row of up to 3; stickers ripple through their whole group
+        el.style.setProperty('--i', kind === 'card' ? i % 3 : Math.min(i, 12))
+        el.dataset.stick = kind
+        io.observe(el)
+      })
+    })
+    return () => io.disconnect()
+  }, [])
+  return null
+}
