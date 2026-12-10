@@ -3,12 +3,57 @@ import { AlignLeft, Calendar, Download, Flag, Paperclip } from '@matita/icons/re
 import { resume } from '../data/resume'
 import SectionHeader from './SectionHeader'
 import BugModal from './BugModal'
+import { Doodle, loop } from './doodle'
 import './BugReporting.css'
 
 const priorityFlag = {
   P0: 'flag--critical',
   P1: 'flag--high',
   P2: 'flag--medium',
+}
+
+// Hand-drawn stand-ins for each bug's screenshot (viewBox 240 x 96)
+const thumbs = {
+  // Mobile contact form: Send button stuck on a spinner
+  wordpress: (
+    <>
+      <path className="doodle-fill" d="M96 8 C 110 6, 132 6, 144 8 C 147 30, 147 70, 144 90 C 130 92, 110 92, 96 90 C 93 70, 93 30, 96 8" />
+      <path d="M114 14 L126 14" />
+      <path className="doodle-muted" d="M102 24 C 115 23, 126 23, 138 24 L138 32 C 126 33, 114 33, 102 32 Z M102 38 C 115 37, 126 37, 138 38 L138 46 C 126 47, 114 47, 102 46 Z" />
+      <path className="doodle-accent bug-thumb__btn" d="M104 57 C 115 56, 126 56, 136 57 L136 71 C 125 72, 114 72, 104 71 Z" />
+      <path className="doodle-danger" d="M116 64 A 4 4 0 1 1 120 68" />
+      <path className="doodle-muted" d="M150 56 L156 52 M152 64 L159 64 M150 72 L156 76" />
+      <path className="doodle-danger" d="M190 42 C 186 54, 172 62, 158 64 M162 58 L157 64 L163 69" />
+      <text x="170" y="34" className="bug-thumb__note">stuck!</text>
+    </>
+  ),
+  // S3 upload: a 6 MB part goes in, the server falls over with a 500
+  api: (
+    <>
+      <path className="doodle-fill" d="M12 31 C 35 29, 60 29, 84 31 C 86 42, 86 54, 84 63 C 60 65, 35 65, 12 63 C 10 52, 10 42, 12 31" />
+      <text x="20" y="52" className="bug-thumb__mono">PUT 6 MB</text>
+      <path d="M90 47 C 100 45, 110 46, 120 47 M114 41 L121 47 L114 53" />
+      <path className="doodle-fill" d="M128 18 C 142 16, 156 16, 170 18 L170 80 C 156 82, 142 82, 128 80 Z" />
+      <path d="M128 38 C 142 37, 156 37, 170 38 M128 59 C 142 58, 156 58, 170 59" />
+      <path className="doodle-muted" d="M136 28 L138 28 M136 48 L138 48 M136 69 L138 69" />
+      <path className="doodle-danger" d="M156 18 L150 30 L158 40 L149 52" />
+      <text x="180" y="58" className="bug-thumb__alert">500</text>
+    </>
+  ),
+  // Checkout: the discounted listing price doesn't reach the cart
+  ecommerce: (
+    <>
+      <path className="doodle-fill" d="M14 30 L68 29 L84 48 L68 67 L14 66 C 12 54, 12 42, 14 30" />
+      <circle cx="72" cy="48" r="3" />
+      <text x="20" y="53" className="bug-thumb__price">₱2,249</text>
+      <text x="104" y="57" className="bug-thumb__alert bug-thumb__alert--sm">≠</text>
+      <path className="doodle-danger" d={loop(112, 49, 16, 15)} />
+      <path d="M146 36 L156 36 L164 64 L198 64 L205 44 L159 44" />
+      <circle cx="170" cy="73" r="4" />
+      <circle cx="193" cy="73" r="4" />
+      <text x="158" y="27" className="bug-thumb__price bug-thumb__price--wrong">₱2,499</text>
+    </>
+  ),
 }
 
 const columnClass = {
@@ -194,7 +239,7 @@ export default function BugReporting() {
                         className={`bug-card__thumb bug-card__thumb--${bug.thumbnailVariant}`}
                         aria-hidden="true"
                       >
-                        <span className="bug-card__thumb-label">Screenshot</span>
+                        <Doodle viewBox="0 0 240 96">{thumbs[bug.thumbnailVariant]}</Doodle>
                       </div>
 
                       <p className="bug-card__title">{bug.boardTitle}</p>
