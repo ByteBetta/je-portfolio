@@ -18,7 +18,7 @@ export default function About() {
   return (
     <section id="about" ref={ref} className={`section about ${wait}`}>
       <div className="section-inner">
-        <SectionHeader label="01 — About" title="Who I Am" subtitle="What I bring to every release cycle" />
+        <SectionHeader label="01 · About" title="Who I Am" subtitle="What I bring to every release cycle" />
 
         <div className="about__layout">
           <div className="about__side">
@@ -55,7 +55,7 @@ export default function About() {
             </Doodle>
 
             <p className="about__lead">
-              I help teams <mark className="doodle-mark" style={delay(0.8)}>ship with confidence</mark> — catching
+              I help teams <mark className="doodle-mark" style={delay(0.8)}>ship with confidence</mark> by catching
               defects before users do.
             </p>
             <p className="about__text">{resume.about}</p>

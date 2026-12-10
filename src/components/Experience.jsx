@@ -15,7 +15,7 @@ export default function Experience() {
   return (
     <section id="experience" ref={ref} className={`section experience ${wait}`}>
       <div className="section-inner">
-        <SectionHeader label="02 — Experience" title="Where I've Tested" subtitle="SaaS platforms, product sites, and 20+ client launches" />
+        <SectionHeader label="02 · Experience" title="Where I've Tested" subtitle="SaaS platforms, product sites, and 20+ client launches" />
 
         <ol className="xp">
           {experience.map((job) => (

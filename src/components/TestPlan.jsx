@@ -50,7 +50,7 @@ export default function TestPlan() {
     <section id="test-plan" className="section test-plan">
       <div className="section-inner">
         <SectionHeader
-          label="05 — Test Plan"
+          label="05 · Test Plan"
           title="Sample Test Plan"
           subtitle="How I structure coverage before a release goes live"
         />
@@ -201,7 +201,7 @@ export default function TestPlan() {
         </article>
 
         <p className="test-plan__disclaimer">
-          Sample test plan — structure based on real pre-launch QA workflows.
+          Sample test plan. The structure is based on real pre-launch QA workflows.
         </p>
       </div>
     </section>

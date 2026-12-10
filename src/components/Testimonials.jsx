@@ -10,7 +10,7 @@ export default function Testimonials() {
   return (
     <section id="kind-words" ref={ref} className={`section kind ${wait}`}>
       <div className="section-inner">
-        <SectionHeader label="03 — Kind Words" title="From the Teams" subtitle="What people say after working with me" />
+        <SectionHeader label="03 · Kind Words" title="From the Teams" subtitle="What people say after working with me" />
 
         {resume.testimonials.map((t) => (
           <figure key={t.name} className="kind__letter">

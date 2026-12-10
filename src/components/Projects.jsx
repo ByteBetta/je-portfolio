@@ -10,7 +10,7 @@ export default function Projects() {
     <section id="projects" className="section projects">
       <div className="section-inner">
         <SectionHeader
-          label="09 — Projects"
+          label="09 · Projects"
           title="My Work"
           subtitle="QA repos, automation suites, and the small websites I build for fun"
         />

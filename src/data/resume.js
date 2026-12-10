@@ -20,7 +20,7 @@ export const resume = {
   },
 
   about:
-    'QA Analyst with 3+ years of hands-on experience testing SaaS and business web applications through exploratory, regression, functional, and API testing. I write clear test cases and bug reports — environment, version, steps to reproduce, expected vs actual — backed by logs and screenshots. I have a strong eye for numbers, validating pricing and product data with SQL, and I’m comfortable working directly with clients and owning release testing from planning to sign-off.',
+    'QA Analyst with 3+ years of hands-on experience testing SaaS and business web applications through exploratory, regression, functional, and API testing. I write clear test cases and bug reports with the environment, version, steps to reproduce, and expected vs actual results, backed by logs and screenshots. I have a strong eye for numbers, validating pricing and product data with SQL, and I’m comfortable working directly with clients and owning release testing from planning to sign-off.',
 
   traits: ['Detail-oriented', 'Developer-friendly', 'Evidence-driven', 'Client-facing'],
 
@@ -67,7 +67,7 @@ export const resume = {
       title: 'Web Quality Assurance Tester',
       period: 'May 2026 – Present',
       points: [
-        'Performed pre-release QA for 20+ client websites — forms, content, links, responsive layout, and user workflows.',
+        'Performed pre-release QA for 20+ client websites, covering forms, content, links, responsive layout, and user workflows.',
         'Communicated directly with clients, explaining issues clearly and coordinating fixes alongside QA work.',
         'Reported functional, UI, and copy defects in ClickUp with screenshots and clear replication notes.',
         'Helped raise pre-launch QA standards, including content review and visual consistency checks.',
@@ -100,7 +100,7 @@ export const resume = {
       points: [
         'Tested new features, bug fixes, and releases using exploratory, regression, and API testing.',
         'Created, maintained, and executed test cases, regression checklists, and release validation plans.',
-        'Logged Jira defects with environment, repro steps, expected vs actual, logs, and API evidence — so developers could act without follow-up.',
+        'Logged Jira defects with environment, repro steps, expected vs actual, logs, and API evidence, so developers could act without follow-up.',
         'Turned errors found in logs and API responses into clear, reproducible tickets.',
         'Built automated tests (Java, JUnit, Log4j) running in Bitbucket Pipelines for CI/CD regression.',
         'Documented QA processes and automation framework guidance in Confluence.',
@@ -114,7 +114,7 @@ export const resume = {
       stint: 'First stint',
       title: 'Web Quality Assurance Tester',
       period: 'Sep 2024 – Apr 2025',
-      note: 'Rehired in May 2026 — see the top of the timeline.',
+      note: 'Rehired in May 2026 (see the top of the timeline).',
     },
     {
       company: 'Flexify.IO',
@@ -124,7 +124,7 @@ export const resume = {
       stint: 'First stint',
       title: 'Associate QA Engineer',
       period: 'May 2023 – May 2024',
-      note: 'Rehired in May 2025 as QA Engineer — see above.',
+      note: 'Rehired in May 2025 as QA Engineer (see above).',
     },
   ],
 
@@ -268,7 +268,7 @@ export const resume = {
   ],
 
   testPlanSample: {
-    title: 'WordPress Client Site — Pre-Launch Test Plan',
+    title: 'WordPress Client Site: Pre-Launch Test Plan',
     meta: {
       project: 'Client Website Launch (Contact & Forms)',
       build: 'Staging v2.4.0',
@@ -277,7 +277,7 @@ export const resume = {
       type: 'Manual + Exploratory',
     },
     objective:
-      'Validate that the contact page, form submission, responsive layout, and pre-launch content meet requirements before go-live — with zero critical defects open.',
+      'Validate that the contact page, form submission, responsive layout, and pre-launch content meet requirements before go-live, with zero critical defects open.',
     scope: {
       inScope: [
         'Contact page layout, copy, and imagery',
@@ -294,13 +294,13 @@ export const resume = {
     },
     strategy: [
       'Requirements review against Figma designs and client brief',
-      'Risk-based prioritization — forms and mobile first',
+      'Risk-based prioritization: forms and mobile first',
       'Exploratory testing for edge cases and copy/layout issues',
       'Regression checklist for shared components (header, footer, nav)',
       'Defect logging in ClickUp with screenshots before sign-off',
     ],
     environments: [
-      'Staging URL — latest build',
+      'Staging URL (latest build)',
       'Windows 11 · Chrome (primary)',
       'iPhone 16 Pro Max · Safari',
       'Google Pixel 7 · Chrome',
@@ -321,7 +321,7 @@ export const resume = {
       {
         id: 'TC-01',
         area: 'Layout',
-        summary: 'Contact page matches Figma — desktop',
+        summary: 'Contact page matches Figma on desktop',
         priority: 'High',
         type: 'Manual',
       },
@@ -467,8 +467,8 @@ export const resume = {
       actual:
         'Checkout shows full price ₱2,499. Discount is applied only after page refresh on the cart page.',
       evidence: [
-        'Screenshot — listing price',
-        'Screenshot — checkout mismatch',
+        'Screenshot of the listing price',
+        'Screenshot of the checkout mismatch',
         'Selenium price-extraction script output (Excel)',
       ],
       notes:
@@ -480,7 +480,7 @@ export const resume = {
     title: 'Test Automation',
     subtitle: 'How I use automation in QA work',
     experience:
-      'I have hands-on experience with Selenium (Java) for UI regression and data-validation tasks — including scripts that extract product prices from listing pages and cross-check them against checkout data. I’ve also worked with JUnit for API and cloud-storage regression coverage, such as S3 upload, download, versioning, and permission scenarios, running in Bitbucket Pipelines on every build. Log4j is part of my workflow for structured test logging, and I use automation where it supports release confidence without replacing manual exploratory testing.',
+      'I have hands-on experience with Selenium (Java) for UI regression and data-validation tasks, including scripts that extract product prices from listing pages and cross-check them against checkout data. I’ve also worked with JUnit for API and cloud-storage regression coverage, such as S3 upload, download, versioning, and permission scenarios, running in Bitbucket Pipelines on every build. Log4j is part of my workflow for structured test logging, and I use automation where it supports release confidence without replacing manual exploratory testing.',
     stack: ['Selenium', 'Java', 'JUnit', 'Log4j', 'Bitbucket Pipelines', 'SQL'],
     useCases: [
       {
@@ -522,11 +522,11 @@ export const resume = {
     slots: [
       {
         title: 'QA & automation repos',
-        text: 'Selenium suites, Postman collections, and QA tools — linked once they’re on GitHub.',
+        text: 'Selenium suites, Postman collections, and QA tools, linked once they’re on GitHub.',
       },
       {
         title: 'Simple websites',
-        text: 'Small sites I build for fun outside of testing — live links coming soon.',
+        text: 'Small sites I build for fun outside of testing. Live links coming soon.',
       },
     ],
   },

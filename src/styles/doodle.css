@@ -66,10 +66,36 @@
 }
 
 .section-header__title {
+  position: relative;
   rotate: none;
-  padding: 0 0 0.35em;
-  background: var(--doodle-swoosh) left bottom / 100% 0.35em no-repeat;
+  padding: 0 0 0.4em;
+  background: none;
 }
+
+/* Hand-drawn underline: real strokes that sketch in once the heading enters view */
+.section-header__line {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 0.4em;
+  overflow: visible;
+  fill: none;
+  stroke: var(--color-text);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+.section-header__line path { vector-effect: non-scaling-stroke; stroke-dasharray: 1; }
+.section-header__line path + path { stroke-width: 2.5; }
+[data-stick='head'] .section-header__line path { stroke-dashoffset: 1; }
+[data-stick='head'][data-stuck] .section-header__line path {
+  animation: line-sketch 0.6s 0.75s cubic-bezier(0.55, 0.05, 0.35, 1) forwards;
+}
+[data-stick='head'][data-stuck] .section-header__line path + path {
+  animation-duration: 0.4s;
+  animation-delay: 1.3s;
+}
+@keyframes line-sketch { to { stroke-dashoffset: 0; } }
 
 .section-subtitle {
   font-size: 1.1rem;
@@ -454,7 +480,7 @@ td {
 }
 
 [data-stick='head'][data-stuck] .section-header__title {
-  animation: write-on 0.7s 0.1s ease-out backwards, swoosh-draw 0.5s 0.7s ease-out backwards;
+  animation: write-on 0.7s 0.1s ease-out backwards;
 }
 
 [data-stick='head'][data-stuck] .section-header__square {

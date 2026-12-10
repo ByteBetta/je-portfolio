@@ -10,7 +10,7 @@ export default function Contact() {
     <section id="contact" className="section contact">
       <div className="section-inner">
         <SectionHeader
-          label="10 — Contact"
+          label="10 · Contact"
           title="Let's Talk"
           subtitle="Open to QA roles, freelance testing, and collaboration"
         />
@@ -20,9 +20,9 @@ export default function Contact() {
             <p className="postcard__greeting">Hi there!</p>
             <p>
               Got a release coming up, or a product that needs a careful second pair of eyes? I&apos;d love to
-              hear about it — drop me a line and let&apos;s make your next launch a calm one.
+              hear about it. Drop me a line and let&apos;s make your next launch a calm one.
             </p>
-            <p className="postcard__sign">— {resume.name.split(' ')[0]}</p>
+            <p className="postcard__sign">{resume.name.split(' ')[0]}</p>
           </div>
 
           <div className="postcard__address">

@@ -85,7 +85,7 @@ export default function QAApproach() {
 
   return <section ref={sectionRef} id="qa-approach" className="section qa-approach qa-approach--comic" data-icon-motion={inView && !motionPaused ? 'running' : 'paused'}>
     <div className="section-inner">
-      <SectionHeader label="04 — QA Approach" title="How I Work" subtitle="Plan, test, report, and validate every release" />
+      <SectionHeader label="04 · QA Approach" title="How I Work" subtitle="Plan, test, report, and validate every release" />
       <div className="qa-concept">
         <header className="qa-concept__intro"><div><span className="qa-margin-note">Every release has a story</span><h3>Six scenes. One more confident release.</h3></div><span className="qa-stamp" aria-hidden="true">Question.<br />Test. Repeat.<span>✳</span></span></header>
         <button className="qa-motion-toggle" type="button" aria-pressed={motionPaused} onClick={() => setMotionPaused(paused => !paused)}>{motionPaused ? 'Resume icon motion' : 'Pause icon motion'}</button>
