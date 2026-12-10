@@ -15,7 +15,6 @@ export const resume = {
 
   contact: {
     email: 'enriquezjerrald9@gmail.com',
-    phone: '',
     linkedin: 'https://www.linkedin.com/in/jerrald-e-83661b130/',
   },
 

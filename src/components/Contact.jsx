@@ -1,4 +1,4 @@
-import { Mail, Phone, MapPin, FileText } from '@matita/icons/react'
+import { Mail, MapPin, FileText } from '@matita/icons/react'
 import { resume } from '../data/resume'
 import SectionHeader from './SectionHeader'
 import './Contact.css'
@@ -37,13 +37,6 @@ export default function Contact() {
               <span>
                 <span className="postcard__label">Email</span>
                 {contact.email}
-              </span>
-            </a>
-            <a href={`tel:${contact.phone}`} className="postcard__line">
-              <Phone size={20} aria-hidden="true" />
-              <span>
-                <span className="postcard__label">Phone</span>
-                {contact.phone}
               </span>
             </a>
             <a href={contact.linkedin} className="postcard__line" target="_blank" rel="noreferrer">
