@@ -1,10 +1,5 @@
 /* Sketchbook: taped polaroid + sticky notes on the left, story and resume facts on the right */
 
-/* Wider than the default 1200px column so big screens aren't mostly margin */
-.about .section-inner {
-  max-width: 1600px;
-}
-
 .about__layout {
   display: grid;
   grid-template-columns: minmax(260px, 360px) 1fr;
@@ -145,6 +140,20 @@
   .about__layout { grid-template-columns: 1fr; }
   .about__side { max-width: 320px; }
   .about__lead { max-width: none; }
+  .about__corner { display: none; } /* would sit on the full-width lead */
+}
+
+/* Tablet: polaroid beside the pointer + stickies instead of alone on the left */
+@media (min-width: 601px) and (max-width: 900px) {
+  .about__side {
+    max-width: none;
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    column-gap: 2.5rem;
+    align-items: center;
+  }
+  .about__polaroid { grid-row: span 2; }
+  .about__pointer { margin: 0; align-self: end; width: 150px; }
 }
 
 @media (max-width: 480px) {

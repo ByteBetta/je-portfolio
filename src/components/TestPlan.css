@@ -315,14 +315,12 @@
   --font-mono: var(--font-body);
   font-family: var(--font-body);
 }
-.test-plan .section-header__square { display: none; }
 .test-plan .tp-doc {
   position: relative;
   overflow: visible;
   background: transparent;
   border: 1px solid #c7b97e;
   box-shadow: 3px 6px 0 #2b2a2814;
-  margin-top: 1rem;
 }
 .test-plan .tp-doc::before {
   content: '';
@@ -358,7 +356,29 @@
 .test-plan .tp-risk p.tp-risk__label { font-size: .85rem; font-weight: 700; color: var(--color-accent-hover); }
 @media (max-width: 600px) {
   .test-plan .tp-doc__header, .test-plan .tp-doc__body { padding: 1.1rem; }
-  .test-plan .tp-table { min-width: 35rem; }
+}
+
+/* Phones: each test case becomes a small card instead of a side-scrolling table */
+@media (max-width: 600px) {
+  .test-plan .tp-table-wrap { overflow: visible; }
+  .test-plan .tp-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .test-plan .tp-table tbody { display: block; }
+  .test-plan .tp-table tr {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-areas: 'id area prio' 'sum sum sum' 'type type type';
+    gap: 0.3rem 0.75rem;
+    align-items: center;
+    padding: 0.85rem 1rem;
+    border-bottom: 1px solid var(--color-border);
+  }
+  .test-plan .tp-table tr:last-child { border-bottom: none; }
+  .test-plan .tp-table td { padding: 0; border: none; }
+  .test-plan .tp-table td:nth-child(1) { grid-area: id; }
+  .test-plan .tp-table td:nth-child(2) { grid-area: area; font-size: 0.9rem; }
+  .test-plan .tp-table td:nth-child(3) { grid-area: sum; color: var(--color-text); }
+  .test-plan .tp-table td:nth-child(4) { grid-area: prio; }
+  .test-plan .tp-table td:nth-child(5) { grid-area: type; font-size: 0.85rem; }
 }
 
 /* Keep each drawn checkbox in its own column, aligned to the first text line. */

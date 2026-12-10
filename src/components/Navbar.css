@@ -9,6 +9,8 @@
 }
 
 .header__inner {
+  max-width: calc(var(--max-width) + 2 * var(--page-padding-x));
+  margin-inline: auto;
   padding: 0.85rem var(--page-padding-x);
   display: flex;
   align-items: center;

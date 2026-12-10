@@ -281,6 +281,8 @@
     align-items: stretch;
   }
 
+  .bug-board__view { align-self: flex-start; } /* keep the circled label snug */
+
   .bug-board__toolbar-actions {
     flex-direction: column;
     align-items: stretch;

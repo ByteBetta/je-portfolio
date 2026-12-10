@@ -2,7 +2,7 @@
 .projects__grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 1rem;
+  gap: var(--card-gap);
 }
 
 .project-card {

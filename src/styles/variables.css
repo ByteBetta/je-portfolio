@@ -41,10 +41,14 @@
   --font-body: "Papernotes", "Segoe UI", Arial, sans-serif;
   --font-mono: var(--font-body);
 
-  --max-width: 1200px;
-  --page-padding-x: 2rem;
+  /* Layout: one content column for header, hero, sections, and footer */
+  --max-width: 1280px;
+  --page-padding-x: clamp(1.25rem, 4vw, 2.5rem);
   --nav-height: 4.25rem;
-  --section-padding: 4rem 1.5rem;
+  /* Spacing scale — use these instead of one-off values */
+  --section-padding-y: clamp(3.5rem, 7vw, 5rem); /* top/bottom of every section */
+  --block-gap: clamp(2rem, 4vw, 2.75rem);        /* between blocks inside a section */
+  --card-gap: 1.75rem;                           /* between sibling cards (clears the tape) */
   /* Hand-drawn wobbly corners */
   --radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
   --radius-alt: 15px 255px 15px 225px / 225px 15px 255px 15px;

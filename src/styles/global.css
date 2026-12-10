@@ -97,7 +97,7 @@ button {
 }
 
 .section {
-  padding: var(--section-padding);
+  padding: var(--section-padding-y) var(--page-padding-x);
   border-top: 2px dashed var(--color-border);
 }
 
@@ -107,7 +107,13 @@ button {
 }
 
 .section-header {
-  margin-bottom: 2.5rem;
+  margin-bottom: 0;
+}
+
+/* Every block in a section is spaced by the same gap; zero specificity so a
+   component can still set a deliberate exception (e.g. captions). */
+:where(.section-inner) > * + * {
+  margin-top: var(--block-gap);
 }
 
 .section-header__eyebrow {
@@ -239,18 +245,6 @@ button {
   clip: rect(0, 0, 0, 0);
   white-space: nowrap;
   border: 0;
-}
-
-@media (max-width: 768px) {
-  :root {
-    --section-padding: 3rem 1.25rem;
-  }
-}
-
-@media (max-width: 600px) {
-  :root {
-    --page-padding-x: 1.25rem;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {

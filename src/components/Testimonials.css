@@ -3,16 +3,14 @@
 .kind__letter {
   position: relative;
   max-width: 52rem;
-  margin: 0 auto;
+  margin-inline: auto;
   padding: 2.75rem 2.5rem 2rem 4.5rem;
   border: 2px solid var(--color-border);
   box-shadow: var(--card-shadow);
   rotate: -0.6deg;
   background:
     linear-gradient(90deg, transparent 3rem, rgba(226, 110, 110, 0.55) 3rem, rgba(226, 110, 110, 0.55) calc(3rem + 2px), transparent calc(3rem + 2px)),
-    repeating-linear-gradient(transparent 0 calc(1.85rem - 1px), rgba(79, 70, 229, 0.14) calc(1.85rem - 1px) 1.85rem),
     var(--paper);
-  background-position: 0 0, 0 2.2rem, 0 0;
 }
 
 /* Tape on both top corners */
@@ -30,11 +28,12 @@
 .kind__letter::before { left: -18px; rotate: -32deg; top: 6px; }
 .kind__letter::after { right: -18px; rotate: 30deg; top: 6px; }
 
+/* Quote marks sit in the letter's margin column */
 .kind__marks {
   position: absolute;
-  top: -1.6rem;
-  left: 1.25rem;
-  width: 84px;
+  top: 2.9rem; /* below the corner tape, level with the quote */
+  left: 0.35rem;
+  width: 2.4rem;
 }
 
 .kind__lead {
@@ -44,12 +43,15 @@
 }
 
 .kind__body {
+  --line: 1.85rem;
   font-size: 1.05rem;
-  line-height: 1.85rem;
+  line-height: var(--line);
   color: var(--color-text-muted);
+  /* Ruled lines drawn per paragraph so they always sit under the text */
+  background: repeating-linear-gradient(transparent 0 calc(var(--line) - 1px), rgba(79, 70, 229, 0.18) calc(var(--line) - 1px) var(--line));
 }
 
-.kind__body + .kind__body { margin-top: 0.75rem; }
+.kind__body + .kind__body { margin-top: var(--line); }
 
 .kind__by {
   display: flex;
@@ -101,6 +103,7 @@
 .kind__sparkle { width: 26px; }
 
 @media (max-width: 640px) {
-  .kind__letter { padding: 2.5rem 1.25rem 1.75rem 3.25rem; background-position: -1.25rem 0, 0 2.2rem, 0 0; }
+  .kind__letter { padding: 2.5rem 1.25rem 1.75rem 3.25rem; background-position: -1.25rem 0, 0 0; }
+  .kind__marks { left: 0.2rem; width: 1.3rem; }
   .kind__stamp { position: static; width: fit-content; margin-top: 1.25rem; }
 }

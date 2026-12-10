@@ -7,7 +7,6 @@ export const resume = {
 
   hero: {
     eyebrow: 'QA ANALYST • 3+ YEARS • MANUAL & AUTOMATION',
-    now: 'Currently testing for Chromatix & Intelligent Firmware',
     headline: ['QUALITY', 'STARTS BEFORE'],
     highlight: 'YOU SHIP.',
     siteUrl: 'jerraldenriquez.dev',

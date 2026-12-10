@@ -109,11 +109,11 @@
   z-index: 1;
 }
 
-/* Centered column, a bit wider than the other sections */
+/* Same content column as every section */
 .hero__stage,
 .hero__bottom {
   width: 100%;
-  max-width: 1920px;
+  max-width: var(--max-width);
   margin-inline: auto;
 }
 
@@ -136,37 +136,19 @@
   pointer-events: none;
 }
 
+/* Narrow screens: the sketch moves below the buttons instead of sitting behind them */
 @media (max-width: 900px) {
+  .hero__stage {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 1.5rem;
+  }
+
   .hero__doodles {
-    position: absolute;
-    right: var(--page-padding-x);
-    bottom: 3rem;
-    width: min(70vw, 340px);
-    opacity: 0.35;
+    flex: none;
+    width: min(100%, 420px);
+    max-height: none;
+    align-self: center;
   }
 }
 
-/* "Currently" status line with a live dot */
-.hero__now {
-  display: flex;
-  align-items: baseline;
-  gap: 0.6rem;
-  margin-top: 1.75rem;
-  font-size: 1rem;
-  color: var(--color-text-muted);
-}
-
-.hero__now-dot {
-  width: 11px;
-  height: 11px;
-  flex-shrink: 0;
-  translate: 0 0.05em;
-  background: var(--color-success);
-  border: 2px solid var(--color-border);
-  border-radius: 50% 45% 55% 40%;
-  animation: now-pulse 2.4s ease-in-out infinite;
-}
-
-@keyframes now-pulse {
-  50% { box-shadow: 0 0 0 5px rgba(5, 150, 105, 0.18); }
-}

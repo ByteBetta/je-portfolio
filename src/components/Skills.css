@@ -1,6 +1,6 @@
 .skills__grid {
   columns: 3 17rem;
-  column-gap: 1.75rem;
+  column-gap: var(--card-gap);
   padding-top: 0.75rem; /* room for the first row's tape */
 }
 
@@ -8,7 +8,7 @@
 .skills__card {
   padding: 1.25rem;
   break-inside: avoid;
-  margin-bottom: 2.25rem;
+  margin-bottom: var(--card-gap);
 }
 
 .skills__category {

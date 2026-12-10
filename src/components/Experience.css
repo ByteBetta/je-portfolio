@@ -5,7 +5,7 @@
   --rule: rgba(226, 110, 110, 0.6);
   position: relative;
   display: grid;
-  gap: 2.75rem;
+  gap: var(--block-gap);
 }
 
 /* The margin rule */
@@ -174,7 +174,7 @@
 }
 
 @media (max-width: 760px) {
-  .xp { --margin-w: 0px; padding-left: 1.5rem; gap: 2rem; }
+  .xp { --margin-w: 0px; padding-left: 1.5rem; }
   .xp::before { left: 0; }
   .xp__item { grid-template-columns: 1fr; }
   .xp__item::before { top: 0.35rem; left: calc(-1.5rem - 8px); }
