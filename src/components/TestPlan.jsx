@@ -15,7 +15,7 @@ export default function TestPlan() {
     <section id="test-plan" className="section test-plan">
       <div className="section-inner">
         <SectionHeader
-          label="03 — Test Plan"
+          label="05 — Test Plan"
           title="Sample Test Plan"
           subtitle="How I structure coverage before a release goes live"
         />

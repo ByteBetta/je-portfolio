@@ -79,6 +79,7 @@
 
 .about__stickies li:nth-child(2) { rotate: 2deg; background: var(--color-accent-soft); }
 .about__stickies li:nth-child(3) { rotate: -1deg; background: var(--color-status-resolved); }
+.about__stickies li:nth-child(4) { rotate: 2.5deg; background: var(--sticky-pink); }
 
 /* ── Right: lead, bio, facts ── */
 

@@ -7,9 +7,9 @@ export default function Skills() {
     <section id="skills" className="section skills">
       <div className="section-inner">
         <SectionHeader
-          label="07 — Skills"
+          label="08 — Skills"
           title="Toolkit"
-          subtitle="Technologies and tools I work with daily"
+          subtitle="Testing types, tools, and platforms I work with day to day"
         />
 
         <div className="skills__grid">

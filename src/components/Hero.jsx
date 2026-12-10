@@ -26,8 +26,13 @@ export default function Hero() {
 
           <div className="hero__actions">
             <a href="#qa-approach" className="btn btn-primary">See how I work</a>
-            <a href="#contact" className="btn btn-ghost">Say hi</a>
+            <a href={resume.resumeUrl} className="btn btn-ghost" target="_blank" rel="noreferrer">View my CV</a>
           </div>
+
+          <p className="hero__now">
+            <span className="hero__now-dot" aria-hidden="true" />
+            {hero.now}
+          </p>
         </div>
         <HeroDoodles />
       </div>

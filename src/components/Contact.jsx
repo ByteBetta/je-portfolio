@@ -1,4 +1,4 @@
-import { Mail, Phone } from '@matita/icons/react'
+import { Mail, Phone, MapPin, FileText } from '@matita/icons/react'
 import { resume } from '../data/resume'
 import SectionHeader from './SectionHeader'
 import './Contact.css'
@@ -47,9 +47,23 @@ export default function Contact() {
               </span>
             </a>
 
-            <a href={`mailto:${contact.email}`} className="btn btn-primary postcard__cta">
-              Send me an email
-            </a>
+            <p className="postcard__line">
+              <MapPin size={20} aria-hidden="true" />
+              <span>
+                <span className="postcard__label">Based in</span>
+                {resume.location} · working remotely
+              </span>
+            </p>
+
+            <div className="postcard__ctas">
+              <a href={`mailto:${contact.email}`} className="btn btn-primary">
+                Send me an email
+              </a>
+              <a href={resume.resumeUrl} className="btn btn-ghost" target="_blank" rel="noreferrer">
+                <FileText size={16} aria-hidden="true" />
+                My CV
+              </a>
+            </div>
           </div>
         </article>
       </div>

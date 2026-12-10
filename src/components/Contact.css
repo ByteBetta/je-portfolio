@@ -113,8 +113,8 @@
   transition: color 0.2s, translate 0.3s var(--spring);
 }
 
-.postcard__line:hover,
-.postcard__line:focus-visible {
+a.postcard__line:hover,
+a.postcard__line:focus-visible {
   color: var(--color-accent);
   translate: 4px 0;
 }
@@ -127,8 +127,10 @@
   color: var(--color-text-muted);
 }
 
-.postcard__cta {
-  align-self: flex-start;
+.postcard__ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
   margin-top: 1.5rem;
 }
 

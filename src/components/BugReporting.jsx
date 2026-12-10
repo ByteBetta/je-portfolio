@@ -42,7 +42,7 @@ export default function BugReporting() {
     <section id="bug-reporting" className="section bug-reporting">
       <div className="section-inner">
         <SectionHeader
-          label="04 — Bug Reporting"
+          label="06 — Bug Reporting"
           title="How I Document Defects"
           subtitle="Kanban-style bug board — click a card to view the full report"
         />

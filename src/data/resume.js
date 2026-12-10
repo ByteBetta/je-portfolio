@@ -1,14 +1,17 @@
 export const resume = {
   name: 'Jerrald Enriquez',
-  title: 'Software QA Tester',
-  tagline: 'Manual & automation testing for web, API, cloud, and WordPress platforms',
+  title: 'QA Analyst',
+  tagline: 'Manual & automation testing for SaaS, web, API, and cloud platforms',
+  location: 'Puerto Princesa, Palawan, PH',
+  resumeUrl: 'https://drive.google.com/file/d/1VK8x9Iu6tI6HM5djdXddV_09Xjivvw_Y/view',
 
   hero: {
-    eyebrow: 'SOFTWARE QA TESTER • MANUAL & AUTOMATION',
+    eyebrow: 'QA ANALYST • 3+ YEARS • MANUAL & AUTOMATION',
+    now: 'Currently testing for Chromatix & Intelligent Firmware',
     headline: ['QUALITY', 'STARTS BEFORE'],
     highlight: 'YOU SHIP.',
     siteUrl: 'jerraldenriquez.dev',
-    footerMeta: 'REMOTE • PH',
+    footerMeta: 'PALAWAN, PH • REMOTE',
   },
 
   contact: {
@@ -18,70 +21,118 @@ export const resume = {
   },
 
   about:
-    'Software QA Tester with hands-on experience testing web platforms, APIs, cloud-storage workflows, and WordPress websites. Skilled in manual testing, Selenium Java automation, JUnit, Postman, Jira, Qase, and structured bug reporting. Experienced in creating test coverage, reproducing issues, validating releases, and working with developers to prevent defects from reaching users.',
+    'QA Analyst with 3+ years of hands-on experience testing SaaS and business web applications through exploratory, regression, functional, and API testing. I write clear test cases and bug reports — environment, version, steps to reproduce, expected vs actual — backed by logs and screenshots. I have a strong eye for numbers, validating pricing and product data with SQL, and I’m comfortable working directly with clients and owning release testing from planning to sign-off.',
+
+  traits: ['Detail-oriented', 'Developer-friendly', 'Evidence-driven', 'Client-facing'],
 
   skills: [
     {
       category: 'QA & Testing',
       items: [
-        'Manual Testing',
-        'Regression Testing',
-        'Functional Testing',
-        'UI Testing',
-        'API Testing',
+        'Exploratory',
+        'Regression',
+        'Functional',
+        'Smoke',
+        'Integration',
+        'End-to-End',
+        'UI',
+        'API',
+        'Cross-Browser',
         'Test Case Design',
         'Test Planning',
+        'Release Validation',
         'Bug Reporting',
-        'Cross-Browser Testing',
       ],
     },
+    { category: 'Test Management', items: ['Jira', 'Qase', 'Confluence', 'ClickUp'] },
+    { category: 'Data Accuracy', items: ['SQL / MySQL', 'Excel cross-checking'] },
+    { category: 'API & Debugging', items: ['Postman', 'REST APIs', 'JSON', 'Chrome / Firefox DevTools', 'Log analysis'] },
+    { category: 'Automation & CI/CD', items: ['Selenium', 'Java', 'JUnit', 'Log4j', 'Bitbucket Pipelines'] },
     {
-      category: 'Automation',
-      items: ['Selenium', 'Java', 'JUnit', 'Log4j'],
+      category: 'Platforms & Devices',
+      items: ['Windows', 'iOS', 'Android', 'LambdaTest', 'AWS S3', 'Azure Blob Storage', 'WordPress', 'Elementor'],
     },
+    { category: 'AI-Assisted QA', items: ['ChatGPT', 'Claude', 'Cursor'] },
+    { category: 'Tools', items: ['Git', 'Bitbucket', 'Docker', 'VS Code'] },
+  ],
+
+  experience: [
     {
-      category: 'Tools',
-      items: [
-        'Postman',
-        'Jira',
-        'Qase',
-        'ClickUp',
-        'Git',
-        'Bitbucket',
-        'Docker',
-        'VS Code',
+      company: 'Flexify.IO',
+      context: 'Cloud-storage SaaS',
+      years: '2023 – 2026',
+      roles: [
+        { title: 'QA Engineer (Rehired)', period: 'May 2025 – Apr 2026' },
+        { title: 'Associate QA Engineer', period: 'May 2023 – May 2024' },
       ],
-    },
-    {
-      category: 'Platforms & Other',
-      items: [
-        'AWS S3',
-        'Azure Blob Storage',
-        'WordPress',
-        'Elementor',
-        'Lambda Test',
-        'SQL/MySQL',
-        'ChatGPT',
-        'Cursor',
+      points: [
+        'Tested new features, bug fixes, and releases using exploratory, regression, and API testing.',
+        'Created, maintained, and executed test cases, regression checklists, and release validation plans.',
+        'Logged Jira defects with environment, repro steps, expected vs actual, logs, and API evidence — so developers could act without follow-up.',
+        'Turned errors found in logs and API responses into clear, reproducible tickets.',
+        'Built automated tests (Java, JUnit, Log4j) running in Bitbucket Pipelines for CI/CD regression.',
+        'Documented QA processes and automation framework guidance in Confluence.',
       ],
+      tags: ['Jira', 'Postman', 'Java', 'JUnit', 'Bitbucket Pipelines', 'Confluence'],
     },
     {
-      category: 'Device Testing',
-      items: ['Windows 11 desktop', 'iPhone 16 Pro Max', 'Google Pixel 7'],
+      company: 'Intelligent Firmware Ltd',
+      context: 'Product website · part-time',
+      years: '2024 – now',
+      current: true,
+      roles: [{ title: 'Website QA Tester', period: 'May 2024 – Present' }],
+      points: [
+        'Test new website features and product launches, focusing on pricing accuracy, functionality, and media display.',
+        'Write SQL queries to validate product and pricing data against what customers see on the site.',
+        'Built Selenium (Java) scripts that extract product prices and export them to Excel for cross-verification.',
+        'Reproduce and document defects, work with developers on fixes, and retest resolved issues.',
+      ],
+      tags: ['SQL / MySQL', 'Selenium', 'Java', 'Excel'],
+    },
+    {
+      company: 'Chromatix',
+      context: 'Client websites',
+      years: '2024 – now',
+      current: true,
+      roles: [
+        { title: 'Web Quality Assurance Tester (Rehired)', period: 'May 2026 – Present' },
+        { title: 'Web Quality Assurance Tester', period: 'Sep 2024 – Apr 2025' },
+      ],
+      points: [
+        'Performed pre-release QA for 20+ client websites — forms, content, links, responsive layout, and user workflows.',
+        'Communicated directly with clients, explaining issues clearly and coordinating fixes alongside QA work.',
+        'Reported functional, UI, and copy defects in ClickUp with screenshots and clear replication notes.',
+        'Helped raise pre-launch QA standards, including content review and visual consistency checks.',
+      ],
+      tags: ['ClickUp', 'WordPress', 'Elementor', 'LambdaTest'],
+    },
+  ],
+
+  testimonials: [
+    {
+      lead: 'Your feedback was some of the most thoughtful we received.',
+      body: [
+        'Wanted to personally thank you for the time and care you put into testing Klipz. Your feedback was some of the most thoughtful we received.',
+        'Aalap has decided to give our top three testers, including you, a free 3-month subscription to Klipz to show our appreciation. He also mentioned that if you have some spare time, we’d love it if you took another look through the features to see whether the issues you flagged have been addressed.',
+      ],
+      name: 'Aliz',
+      role: 'QA Project Manager',
+      company: 'Klipz',
+      badge: 'Top 3 tester',
     },
   ],
 
   education: {
-    school: 'STI College',
+    school: 'STI College Puerto Princesa',
     degree: 'Bachelor of Science in Information Technology',
     period: '2019 – 2022',
     awards: ['Best in Capstone', 'Programmer of the Year'],
   },
 
   highlights: [
-    { icon: 'calendar', value: '2+ years', label: 'Hands-on QA across web, API & cloud' },
-    { icon: 'browser', value: '20+ sites', label: "WordPress sites QA'd before launch" },
-    { icon: 'cloud', value: 'S3 API', label: 'Automated tests in CI/CD (Java · JUnit)' },
+    { icon: 'calendar', value: '3+ years', label: 'Hands-on QA across SaaS, web & API' },
+    { icon: 'browser', value: '20+ sites', label: 'Client websites QA’d before launch' },
+    { icon: 'cloud', value: 'CI/CD', label: 'Java · JUnit regression in Bitbucket Pipelines' },
   ],
 
   qaProcess: [
@@ -408,8 +459,8 @@ export const resume = {
     title: 'Test Automation',
     subtitle: 'How I use automation in QA work',
     experience:
-      'I have hands-on experience with Selenium (Java) for UI regression and data-validation tasks — including scripts that extract product prices from listing pages and cross-check them against checkout data. I’ve also worked with JUnit for API and cloud-storage regression coverage, such as S3 upload, download, versioning, and permission scenarios. Log4j is part of my workflow for structured test logging, and I use automation where it supports release confidence without replacing manual exploratory testing.',
-    stack: ['Selenium', 'Java', 'JUnit', 'Log4j'],
+      'I have hands-on experience with Selenium (Java) for UI regression and data-validation tasks — including scripts that extract product prices from listing pages and cross-check them against checkout data. I’ve also worked with JUnit for API and cloud-storage regression coverage, such as S3 upload, download, versioning, and permission scenarios, running in Bitbucket Pipelines on every build. Log4j is part of my workflow for structured test logging, and I use automation where it supports release confidence without replacing manual exploratory testing.',
+    stack: ['Selenium', 'Java', 'JUnit', 'Log4j', 'Bitbucket Pipelines', 'SQL'],
     useCases: [
       {
         title: 'UI regression & data validation',
@@ -422,8 +473,9 @@ export const resume = {
       },
       {
         title: 'API & cloud storage',
-        tool: 'JUnit',
+        tool: 'JUnit · CI/CD',
         points: [
+          'Runs in Bitbucket Pipelines on every build',
           'S3 upload, download, and versioning scenarios',
           'Permission and access-control checks',
           'Error handling and response validation',
@@ -444,28 +496,29 @@ export const resume = {
   },
 
   projectsMeta: {
-    inProgress: true,
     inProgressMessage:
       'Projects are currently in progress. I’ll upload repos to GitHub as soon as possible and add links here.',
-    comingSoonNote:
-      'Automation suites, test collections, and QA tools will be linked once they’re on GitHub. Check back soon — or reach out if you’d like a preview.',
-  },
-
-  hobbies: {
-    title: 'Simple Website Development',
-    inProgressMessage:
-      'Website list is currently in progress. I’ll add live links and GitHub repos here once they’re uploaded.',
+    slots: [
+      {
+        title: 'QA & automation repos',
+        text: 'Selenium suites, Postman collections, and QA tools — linked once they’re on GitHub.',
+      },
+      {
+        title: 'Simple websites',
+        text: 'Small sites I build for fun outside of testing — live links coming soon.',
+      },
+    ],
   },
 
   navLinks: [
     { id: 'about', label: 'About' },
+    { id: 'experience', label: 'Experience' },
     { id: 'qa-approach', label: 'Process' },
     { id: 'test-plan', label: 'Test Plan' },
     { id: 'bug-reporting', label: 'Bugs' },
     { id: 'automation', label: 'Automation' },
-    { id: 'projects', label: 'Projects' },
     { id: 'skills', label: 'Skills' },
-    { id: 'hobbies', label: 'Hobbies' },
+    { id: 'projects', label: 'Projects' },
     { id: 'contact', label: 'Contact' },
   ],
 }

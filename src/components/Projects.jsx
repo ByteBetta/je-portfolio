@@ -10,16 +10,20 @@ export default function Projects() {
     <section id="projects" className="section projects">
       <div className="section-inner">
         <SectionHeader
-          label="06 — Projects"
+          label="09 — Projects"
           title="My Work"
-          subtitle="QA projects, automation repos, and tools I've built or contributed to"
+          subtitle="QA repos, automation suites, and the small websites I build for fun"
         />
 
         <InProgressNotice message={projectsMeta.inProgressMessage} />
 
-        <div className="coming-soon card-surface">
-          <h3 className="coming-soon__title">GitHub repos coming soon</h3>
-          <p className="coming-soon__text">{projectsMeta.comingSoonNote}</p>
+        <div className="projects__grid">
+          {projectsMeta.slots.map((slot) => (
+            <div key={slot.title} className="coming-soon card-surface">
+              <h3 className="coming-soon__title">{slot.title}</h3>
+              <p className="coming-soon__text">{slot.text}</p>
+            </div>
+          ))}
         </div>
       </div>
     </section>

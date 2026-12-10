@@ -1,0 +1,186 @@
+/* Notebook page: dates written in the margin, the red margin rule is the timeline */
+
+.xp {
+  --margin-w: 11rem;
+  --rule: rgba(226, 110, 110, 0.6);
+  position: relative;
+  display: grid;
+  gap: 2.75rem;
+}
+
+/* The margin rule */
+.xp::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--margin-w);
+  border-left: 2.5px solid var(--rule);
+  border-radius: 0;
+}
+
+.xp__item {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--margin-w) minmax(0, 1fr);
+  align-items: start;
+}
+
+/* Inked dot on the rule */
+.xp__item::before {
+  content: '';
+  position: absolute;
+  top: 1.5rem;
+  left: calc(var(--margin-w) - 8px);
+  width: 18px;
+  height: 18px;
+  background: var(--color-accent);
+  border: 2px solid var(--color-border);
+  border-radius: 50% 45% 55% 40%;
+  rotate: -12deg;
+  z-index: 1;
+}
+
+.xp__item--school::before { background: var(--sticky-lilac); }
+
+.xp__margin {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.2rem;
+  padding: 1.1rem 1.4rem 0 0;
+  text-align: right;
+}
+
+.xp__years {
+  font-size: 1.5rem;
+  line-height: 1.2;
+  color: var(--color-accent-hover);
+  rotate: -3deg;
+  white-space: nowrap;
+}
+
+.xp__now {
+  margin-top: 0.35rem;
+  padding: 0.1rem 0.6rem;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  background: var(--sticky-mint);
+  border: 2px solid var(--color-border);
+  rotate: 3deg;
+}
+
+.xp__card {
+  margin-left: 2rem;
+  padding: 1.75rem 1.75rem 1.5rem;
+}
+
+.xp__item:nth-child(odd) .xp__card:not(:hover) { rotate: -0.5deg; }
+.xp__item:nth-child(even) .xp__card:not(:hover) { rotate: 0.4deg; }
+
+.xp__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 1rem;
+  margin-bottom: 0.75rem;
+}
+
+.xp__company {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: 400;
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+
+.xp__context {
+  font-size: 0.95rem;
+  color: var(--color-text-muted);
+}
+
+.xp__roles {
+  display: grid;
+  gap: 0.2rem;
+  padding-bottom: 0.9rem;
+  margin-bottom: 1rem;
+  border-bottom: 1.5px dashed var(--color-text-dim);
+  border-radius: 0;
+}
+
+.xp__roles li {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 1rem;
+}
+
+.xp__roles strong { font-weight: 700; font-size: 1.05rem; }
+.xp__roles time { font-size: 0.9rem; color: var(--color-text-muted); }
+
+.xp__points {
+  display: grid;
+  gap: 0.45rem;
+  margin-bottom: 1.25rem;
+}
+
+.xp__points li {
+  position: relative;
+  padding-left: 1.6em;
+  line-height: 1.6;
+}
+
+.xp__points li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.3em;
+  width: 1em;
+  height: 1em;
+  background: var(--doodle-check) center / contain no-repeat;
+}
+
+.xp__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.xp__item:nth-child(1) .xp__tags { --sticky: var(--sticky-blue); }
+.xp__item:nth-child(2) .xp__tags { --sticky: var(--sticky-yellow); }
+.xp__item:nth-child(3) .xp__tags { --sticky: var(--sticky-pink); }
+.xp__tags--awards { --sticky: var(--sticky-lilac); }
+
+/* Education stop */
+.xp__card--school {
+  position: relative;
+  max-width: 40rem;
+  padding-right: 6rem;
+}
+
+.xp__card--school .xp__head { flex-direction: column; gap: 0.25rem; }
+
+.xp__cap {
+  position: absolute;
+  top: 1.25rem;
+  right: 1.5rem;
+  width: 64px;
+}
+
+.xp__note {
+  display: block;
+  width: 160px;
+  margin-top: 0.5rem;
+}
+
+@media (max-width: 760px) {
+  .xp { --margin-w: 0px; padding-left: 1.5rem; gap: 2rem; }
+  .xp::before { left: 0; }
+  .xp__item { grid-template-columns: 1fr; }
+  .xp__item::before { top: 0.35rem; left: calc(-1.5rem - 8px); }
+  .xp__margin { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 0.25rem 0.75rem; padding: 0 0 0.75rem; text-align: left; }
+  .xp__margin .xp__now { margin-top: 0; }
+  .xp__card { margin-left: 0; padding: 1.5rem 1.25rem 1.25rem; }
+  .xp__card--school { padding-right: 1.25rem; }
+  .xp__cap { display: none; }
+}

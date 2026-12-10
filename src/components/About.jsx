@@ -3,7 +3,6 @@ import SectionHeader from './SectionHeader'
 import { Doodle, Note, Sparkle, Stroke, box, loop, useInView } from './doodle'
 import './About.css'
 
-const traits = ['Detail-oriented', 'Developer-friendly', 'Evidence-driven']
 const delay = (s) => ({ '--d': `${s}s` })
 
 // Small doodled icons for the resume facts (viewBox 0 0 48 48)
@@ -43,7 +42,7 @@ export default function About() {
             </Doodle>
 
             <ul className="about__stickies" aria-label="Core strengths">
-              {traits.map((t, i) => (
+              {resume.traits.map((t, i) => (
                 <li key={t} className="doodle-pop" style={delay(1 + i * 0.25)}>{t}</li>
               ))}
             </ul>

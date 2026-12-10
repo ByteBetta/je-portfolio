@@ -102,7 +102,7 @@
 }
 
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  :is(.qa-workflow--comic li, .qa-approach .qa-artifact, .qa-domain, .auto-panel__case, .skills__card, .education__card, .test-plan .tp-risk):hover {
+  :is(.qa-workflow--comic li, .qa-approach .qa-artifact, .qa-domain, .auto-panel__case, .skills__card, .xp__card, .test-plan .tp-risk):hover {
     transform: translate(-2px, -4px);
     box-shadow: var(--card-shadow-lift);
     rotate: 0deg;
@@ -114,7 +114,7 @@
 :is(.qa-workflow--comic li, .qa-artifact, .auto-panel__case, .skills__card):nth-child(even) { rotate: 0.6deg; }
 
 /* Masking tape */
-:is(.qa-workflow--comic li, .skills__card, .education__card, .in-progress, .postcard)::before {
+:is(.qa-workflow--comic li, .skills__card, .xp__card, .in-progress, .postcard)::before {
   content: '';
   position: absolute;
   z-index: 2;
@@ -132,11 +132,11 @@
 
 :is(.qa-workflow--comic li, .skills__card):nth-child(3n + 2)::before { rotate: 3deg; left: 35%; background: rgba(190, 182, 255, 0.7); }
 :is(.qa-workflow--comic li, .skills__card):nth-child(3n)::before { rotate: -2deg; left: 62%; background: rgba(255, 186, 202, 0.72); }
-:is(.qa-workflow--comic li, .skills__card, .education__card, .postcard):hover::before { rotate: 0deg; }
+:is(.qa-workflow--comic li, .skills__card, .xp__card, .postcard):hover::before { rotate: 0deg; }
 
 /* ── Sticky notes & stickers (small items) ── */
 
-:is(.skills__tag, .auto-panel__stack li, .test-plan .tp-tags li, .education__awards li) {
+:is(.skills__tag, .auto-panel__stack li, .test-plan .tp-tags li, .xp__tags li) {
   background: var(--sticky, var(--sticky-yellow));
   color: var(--color-text);
   border: none;
@@ -149,22 +149,22 @@
   transition: rotate 0.3s var(--spring), scale 0.3s var(--spring), box-shadow 0.3s;
 }
 
-:is(.skills__tag, .auto-panel__stack li, .test-plan .tp-tags li, .education__awards li):nth-child(3n + 2) { rotate: 1.2deg; }
-:is(.skills__tag, .auto-panel__stack li, .test-plan .tp-tags li, .education__awards li):nth-child(3n) { rotate: -0.4deg; }
+:is(.skills__tag, .auto-panel__stack li, .test-plan .tp-tags li, .xp__tags li):nth-child(3n + 2) { rotate: 1.2deg; }
+:is(.skills__tag, .auto-panel__stack li, .test-plan .tp-tags li, .xp__tags li):nth-child(3n) { rotate: -0.4deg; }
 
 @media (hover: hover) {
-  :is(.skills__tag, .auto-panel__stack li, .test-plan .tp-tags li, .education__awards li):hover {
+  :is(.skills__tag, .auto-panel__stack li, .test-plan .tp-tags li, .xp__tags li):hover {
     rotate: 0deg;
     scale: 1.08;
     box-shadow: 3px 7px 0 rgba(43, 42, 40, 0.2);
   }
 }
 
-.skills__card:nth-child(1) { --sticky: var(--sticky-yellow); }
-.skills__card:nth-child(2) { --sticky: var(--sticky-blue); }
-.skills__card:nth-child(3) { --sticky: var(--sticky-pink); }
-.skills__card:nth-child(4) { --sticky: var(--sticky-mint); }
-.skills__card:nth-child(5) { --sticky: var(--sticky-lilac); }
+.skills__card:nth-child(5n + 1) { --sticky: var(--sticky-yellow); }
+.skills__card:nth-child(5n + 2) { --sticky: var(--sticky-blue); }
+.skills__card:nth-child(5n + 3) { --sticky: var(--sticky-pink); }
+.skills__card:nth-child(5n + 4) { --sticky: var(--sticky-mint); }
+.skills__card:nth-child(5n) { --sticky: var(--sticky-lilac); }
 .auto-panel__stack { --sticky: var(--sticky-blue); }
 .test-plan .tp-tags { --sticky: var(--sticky-mint); }
 
@@ -328,20 +328,8 @@ td {
 
 /* ── Skills ── */
 
-.skills__grid { gap: 2rem 1.5rem; }
 .skills__card { padding: 1.75rem 1.5rem 1.5rem; }
 .skills__tags { gap: 0.6rem; }
-
-/* ── Education ── */
-
-.education__card { padding: 2rem 1.75rem 1.75rem; max-width: 40rem; rotate: -0.5deg; }
-.education__icon { background: var(--sticky-lilac); color: var(--color-text); rotate: -6deg; }
-.education__degree { font-size: 1.15rem; }
-.education__school { font-size: 1.05rem; }
-.education__period { font-size: 0.95rem; }
-.education__awards h4 { font-size: 0.85rem; }
-.education__awards ul { display: flex; flex-wrap: wrap; gap: 0.6rem; }
-.education__awards li { margin: 0; }
 
 /* ── Buttons: press down like a rubber stamp ── */
 
@@ -420,13 +408,15 @@ td {
 @media (prefers-reduced-motion: no-preference) {
   .hero__headline-line,
   .hero__highlight,
-  .hero__actions {
+  .hero__actions,
+  .hero__now {
     animation: line-rise 0.8s var(--ease-out) both;
   }
 
   .hero__headline-line:nth-child(2) { animation-delay: 0.12s; }
   .hero__highlight { animation: line-rise 0.8s 0.24s var(--ease-out) both, swoosh-draw 0.7s 0.8s ease-out both; }
   .hero__actions { animation-delay: 0.45s; }
+  .hero__now { animation: line-rise 0.8s 0.6s var(--ease-out) both; }
   .hero__scroll svg { animation: bob 1.8s ease-in-out infinite; }
 }
 
@@ -434,7 +424,7 @@ td {
 
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
-    :is(.section-header, .qa-concept__intro, .qa-evidence__heading, .qa-workflow--comic li, .qa-artifact, .qa-domain, .tp-doc, .bug-board, .auto-panel, .auto-panel__case, .in-progress, .coming-soon, .skills__card, .education__card, .postcard) {
+    :is(.section-header, .qa-concept__intro, .qa-evidence__heading, .qa-workflow--comic li, .qa-artifact, .qa-domain, .tp-doc, .bug-board, .auto-panel, .auto-panel__case, .in-progress, .coming-soon, .skills__card, .xp__card, .postcard) {
       animation: sketch-in linear both;
       animation-timeline: view();
       animation-range: entry 40px entry 320px;

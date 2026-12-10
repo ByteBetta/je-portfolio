@@ -1,11 +1,14 @@
 .skills__grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 1rem;
+  columns: 3 17rem;
+  column-gap: 1.75rem;
+  padding-top: 0.75rem; /* room for the first row's tape */
 }
 
+/* Masonry: cards keep their natural height */
 .skills__card {
   padding: 1.25rem;
+  break-inside: avoid;
+  margin-bottom: 2.25rem;
 }
 
 .skills__category {
@@ -36,16 +39,3 @@
   background: var(--color-bg);
 }
 
-.skills__card:nth-child(5) {
-  grid-column: span 2;
-}
-
-@media (max-width: 600px) {
-  .skills__grid {
-    grid-template-columns: 1fr;
-  }
-
-  .skills__card:nth-child(5) {
-    grid-column: span 1;
-  }
-}

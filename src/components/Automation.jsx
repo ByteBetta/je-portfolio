@@ -10,7 +10,7 @@ export default function Automation() {
     <section id="automation" className="section automation">
       <div className="section-inner">
         <SectionHeader
-          label="05 — Automation"
+          label="07 — Automation"
           title={automation.title}
           subtitle={automation.subtitle}
         />
